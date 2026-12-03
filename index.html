@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldman Bank</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--card:#15151a;--line:#26262e;--gold:#d4af37;--gold2:#f3d98a;--tx:#f2f2f4;--mut:#9a9aa6;--red:#ff6b62;--grn:#4ade80;--inp:#0e0e12;--hd:rgba(10,10,12,.8);--glow:rgba(212,175,55,.13);--sh:0 8px 30px rgba(0,0,0,.45);color-scheme:dark}
+[data-theme=light]{--bg:#f6f3ec;--card:#fff;--line:#e8e1cf;--gold:#b8860b;--gold2:#d9b44a;--tx:#1c1c20;--mut:#6c6c77;--red:#c62828;--grn:#1b8a3d;--inp:#faf8f3;--hd:rgba(246,243,236,.85);--glow:rgba(184,134,11,.12);--sh:0 8px 28px rgba(80,60,10,.12);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 420px at 50% -8%,var(--glow),transparent),var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh;transition:background .25s,color .25s}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 20px;background:var(--hd);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{width:44px;height:44px;border-radius:12px;border:1px solid var(--gold)}
+h1{font:700 23px 'Cormorant Garamond',Georgia,serif;letter-spacing:4px;color:var(--gold);margin:0;flex:1}
+#who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+main{max-width:940px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:var(--sh)}
+h2{display:flex;align-items:center;font:700 19px 'Cormorant Garamond',Georgia,serif;letter-spacing:.5px;margin:0 0 12px;color:var(--gold)}
+input,select,button{font:inherit;padding:10px 13px;border-radius:11px;border:1px solid var(--line);background:var(--inp);color:var(--tx);max-width:100%;transition:.15s}
+input:focus,select:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px var(--glow)}
+button{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;border:0;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}button.g{background:var(--inp);color:var(--tx);border:1px solid var(--line)}
+.ic{width:18px;height:18px;fill:currentColor;flex:none;vertical-align:-4px;margin-right:7px}button .ic,nav .ic{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.row>input{flex:1;min-width:130px}
+nav{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px}nav button{background:var(--card);color:var(--mut);border:1px solid var(--line);white-space:nowrap}
+nav button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;border-color:transparent}
+.hero{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--gold2),transparent 60%,var(--gold)) border-box;border:1.5px solid transparent}
+.bal{font:700 46px/1.1 'Cormorant Garamond',Georgia,serif;margin:6px 0 12px}.mut{color:var(--mut);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 11px;background:var(--inp)}.chip.gold{color:var(--gold);border-color:var(--gold);text-transform:capitalize}
+.tx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.in{color:var(--grn)}.out{color:var(--red)}.tag{font-size:11px;background:var(--inp);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.grid .card{margin:0}.grid label{display:block}
+.sel{border-color:var(--gold)}.cl{cursor:pointer}.cl:hover{background:var(--glow)}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 6px;border-top:1px solid var(--line);text-align:left;font-size:13px}th{color:var(--mut);font-weight:500}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--gold);padding:11px 18px;border-radius:12px;display:none;max-width:90%;box-shadow:var(--sh);z-index:9}
+.c{max-width:400px;margin:40px auto;text-align:center}.c input{width:100%;margin-bottom:10px}.c .row{justify-content:center}.big{width:130px;height:130px;border-radius:26px;border:1px solid var(--gold);margin-bottom:10px}.c h2{justify-content:center}
+@media(max-width:560px){.bal{font-size:36px}h1{font-size:18px;letter-spacing:2px}#who .mut{display:none}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-gold-bar" viewBox="0 0 32 32"><path d="M11.652 19.245l-0.001-0.001-0.005-0.003zM30.671 16.098l-2.207-5.839-8.022-4.361-16.624 8.861-2.431 6.495 9.8 5.214 0.161-7.067-7.624-4.353 0.654 0.346-0.373-0.215 1.332 0.708-1.212-0.708 7.526 4.065 16.205-8.376-2.594 1.424 3.037-1.551-6.011 3.183-10.434 5.727-0.668 6.816 19.484-10.371zM11.976 17.206l-4.389-2.342 4.269 1.32 13.070-5.8-12.95 6.822z"></path></symbol><symbol id="i-new-document" viewBox="0 0 24 24"><path d="M6 10H10.5C11.3284 10 12 9.32843 12 8.5V4" stroke="currentColor" stroke-width="1.5"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M9.85355 3.73223C10.3224 3.26339 10.9583 3 11.6213 3H16.5C17.8807 3 19 4.11929 19 5.5V18.5C19 19.8807 17.8807 21 16.5 21H7.5C6.11929 21 5 19.8807 5 18.5V9.62132C5 8.95828 5.26339 8.3224 5.73223 7.85355L9.85355 3.73223ZM11.6213 5C11.4887 5 11.3615 5.05268 11.2678 5.14645L7.14645 9.26777C7.05268 9.36154 7 9.48871 7 9.62132V18.5C7 18.7761 7.22386 19 7.5 19H16.5C16.7761 19 17 18.7761 17 18.5V5.5C17 5.22386 16.7761 5 16.5 5H11.6213Z" fill="currentColor"/> <path d="M10 14.5H14M12 12.5V16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-upgrade" viewBox="0 0 32 32"><path d="M21,24H11a2,2,0,0,0-2,2v2a2,2,0,0,0,2,2H21a2,2,0,0,0,2-2V26A2,2,0,0,0,21,24Zm0,4H11V26H21Z"/> <path d="M28.707,14.293l-12-12a.9994.9994,0,0,0-1.414,0l-12,12A1,1,0,0,0,4,16H9v4a2.0023,2.0023,0,0,0,2,2H21a2.0027,2.0027,0,0,0,2-2V16h5a1,1,0,0,0,.707-1.707ZM21,14v6H11V14H6.4141L16,4.4141,25.5859,14Z"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><path d="M17.5291 7.77C17.4591 7.76 17.3891 7.76 17.3191 7.77C15.7691 7.72 14.5391 6.45 14.5391 4.89C14.5391 3.3 15.8291 2 17.4291 2C19.0191 2 20.3191 3.29 20.3191 4.89C20.3091 6.45 19.0791 7.72 17.5291 7.77Z" fill="currentColor"/> <path d="M20.7916 14.7004C19.6716 15.4504 18.1016 15.7304 16.6516 15.5404C17.0316 14.7204 17.2316 13.8104 17.2416 12.8504C17.2416 11.8504 17.0216 10.9004 16.6016 10.0704C18.0816 9.8704 19.6516 10.1504 20.7816 10.9004C22.3616 11.9404 22.3616 13.6504 20.7916 14.7004Z" fill="currentColor"/> <path d="M6.44016 7.77C6.51016 7.76 6.58016 7.76 6.65016 7.77C8.20016 7.72 9.43016 6.45 9.43016 4.89C9.43016 3.29 8.14016 2 6.54016 2C4.95016 2 3.66016 3.29 3.66016 4.89C3.66016 6.45 4.89016 7.72 6.44016 7.77Z" fill="currentColor"/> <path d="M6.55109 12.8506C6.55109 13.8206 6.76109 14.7406 7.14109 15.5706C5.73109 15.7206 4.26109 15.4206 3.18109 14.7106C1.60109 13.6606 1.60109 11.9506 3.18109 10.9006C4.25109 10.1806 5.76109 9.89059 7.18109 10.0506C6.77109 10.8906 6.55109 11.8406 6.55109 12.8506Z" fill="currentColor"/> <path d="M12.1208 15.87C12.0408 15.86 11.9508 15.86 11.8608 15.87C10.0208 15.81 8.55078 14.3 8.55078 12.44C8.56078 10.54 10.0908 9 12.0008 9C13.9008 9 15.4408 10.54 15.4408 12.44C15.4308 14.3 13.9708 15.81 12.1208 15.87Z" fill="currentColor"/> <path d="M8.87078 17.9406C7.36078 18.9506 7.36078 20.6106 8.87078 21.6106C10.5908 22.7606 13.4108 22.7606 15.1308 21.6106C16.6408 20.6006 16.6408 18.9406 15.1308 17.9406C13.4208 16.7906 10.6008 16.7906 8.87078 17.9406Z" fill="currentColor"/></symbol><symbol id="i-admin" viewBox="0 0 24 24"><g> <path fill="none" d="M0 0h24v24H0z"/> <path d="M12 14v8H4a8 8 0 0 1 8-8zm0-1c-3.315 0-6-2.685-6-6s2.685-6 6-6 6 2.685 6 6-2.685 6-6 6zm9 4h1v5h-8v-5h1v-1a3 3 0 0 1 6 0v1zm-2 0v-1a1 1 0 0 0-2 0v1h2z"/> </g></symbol><symbol id="i-people-right" viewBox="0 0 76 76"><path fill="currentColor" fill-opacity="1" stroke-width="0.2" stroke-linejoin="round" d="M 55.4167,44.3333L 60.9583,51.4583L 55.4167,58.5833L 49.0833,58.5833L 53.1736,53.8333L 45.9167,53.8333L 45.9167,49.0833L 53.1736,49.0833L 49.0833,44.3333L 55.4167,44.3333 Z M 33.25,15.8333C 37.6222,15.8333 41.1667,19.3778 41.1667,23.75C 41.1667,28.1223 37.6222,31.6667 33.25,31.6667C 28.8777,31.6667 25.3333,28.1223 25.3333,23.75C 25.3333,19.3778 28.8778,15.8333 33.25,15.8333 Z M 25.3333,42.75C 24.2778,43.2778 22.1667,47.4999 22.1667,47.4999C 22.1667,47.4999 21.1111,49.0833 20.5833,55.4166L 15.8333,53.8333L 17.4167,45.9167C 17.4167,45.9167 20.5833,34.8333 26.9166,34.8335L 39.5832,34.8335C 43.6816,34.8334 46.4539,39.4744 47.9002,42.75L 45.9167,42.75L 49.0833,47.5L 44.3334,47.5C 44.3334,47.5 42.2222,43.2778 41.1666,42.75L 41.8064,57.1293C 39.3996,58.0681 36.7808,58.5833 34.0416,58.5833C 30.7028,58.5833 27.5427,57.8178 24.7274,56.4526L 25.3333,42.75 Z "/></symbol><symbol id="i-stats" viewBox="0 0 16 16"><path d="M1.75 13.25V1.5H.5v12a1.24 1.24 0 0 0 1.22 1H15.5v-1.25z"/><path d="M3.15 8H4.4v3.9H3.15zm3.26-4h1.26v7.9H6.41zm3.27 2h1.25v5.9H9.68zm3.27-3.5h1.25v9.4h-1.25z"/></symbol><symbol id="i-save" viewBox="0 0 32 32"><path d="M9.467 3.106h3.030c0.266 0 0.482 0.278 0.482 0.621v4.374c0 0.343-0.216 0.621-0.482 0.621h-3.030c-0.266 0-0.482-0.278-0.482-0.621v-4.374c0-0.343 0.216-0.621 0.482-0.621zM21.964 14.524l7.987 7.987h-3.993v7.987h-7.987v-7.987h-3.993l7.987-7.987zM17.422 24.768h-10.309c-0.276 0-0.499-0.223-0.499-0.499v-11.481c0-0.276 0.223-0.499 0.499-0.499h17.721c0.276 0 0.499 0.223 0.499 0.499v4.402l3.12 3.12v-13.262c0-0.276-4.216-4.493-4.493-4.493h-4.741c0.169 0.069 0.287 0.223 0.287 0.404v6.181c0 0.244-0.216 0.442-0.482 0.442h-10.594c-0.266 0-0.482-0.198-0.482-0.442v-6.181c0-0.18 0.118-0.335 0.287-0.404h-4.242c-0.277 0-0.499 0.223-0.499 0.499v23.961c0 0.277 0.223 0.499 0.499 0.499h13.429v-2.746zM26.506 22.903v4.611h1.449c0.277 0 0.499-0.223 0.499-0.499v-4.111l-1.948 0z"></path></symbol><symbol id="i-people-plus-one" viewBox="0 0 48 48"><path d="M19 20C22.866 20 26 16.866 26 13C26 9.13401 22.866 6 19 6C15.134 6 12 9.13401 12 13C12 16.866 15.134 20 19 20Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/> <path d="M4 40.8V42H34V40.8C34 36.3196 34 34.0794 33.1281 32.3681C32.3611 30.8628 31.1372 29.6389 29.6319 28.8719C27.9206 28 25.6804 28 21.2 28H16.8C12.3196 28 10.0794 28 8.36808 28.8719C6.86278 29.6389 5.63893 30.8628 4.87195 32.3681C4 34.0794 4 36.3196 4 40.8Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M38 13V25V13Z" fill="none"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M32 19H44H32Z" fill="none"/> <path d="M38 13V25M32 19H44" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-people-magnify" viewBox="0 0 76 76"><path fill="currentColor" fill-opacity="1" stroke-width="0.2" stroke-linejoin="round" d="M 39.5639,54.473L 44.627,49.5464C 43.9733,48.4147 43.8398,47.1012 43.8398,45.7004C 43.8398,41.4476 47.0468,38 51.2996,38C 55.5524,38 59,41.4476 59,45.7004C 59,49.9532 55.5524,53.1602 51.2996,53.1602C 49.9706,53.1602 48.7203,53.0641 47.6292,52.4715L 42.527,57.4361C 41.7752,58.1879 40.3157,58.1879 39.5639,57.4361C 38.8121,56.6844 38.8121,55.2248 39.5639,54.473 Z M 51.2996,40.8877C 48.6416,40.8877 46.4868,43.0424 46.4868,45.7004C 46.4868,48.3584 48.6416,50.5131 51.2996,50.5131C 53.9576,50.5131 56.1123,48.3584 56.1123,45.7004C 56.1123,43.0424 53.9576,40.8877 51.2996,40.8877 Z M 36,16C 40.3723,16 43.9167,19.5444 43.9167,23.9167C 43.9167,28.2889 40.3723,31.8333 36,31.8333C 31.6278,31.8333 28.0833,28.2889 28.0833,23.9167C 28.0833,19.5444 31.6278,16 36,16 Z M 28.0833,42.9167C 27.0278,43.4445 24.9167,47.6666 24.9167,47.6666C 24.9167,47.6666 23.8611,49.2499 23.3333,55.5833L 18.5833,53.9999L 20.1667,46.0834C 20.1667,46.0834 23.3333,35 29.6666,35.0001L 42.3332,35.0001C 44.2958,35.0001 45.9544,36.0644 47.3088,37.5334C 44.4493,39.0409 42.5,42.0428 42.5,45.5C 42.5,46.6993 42.7345,47.8437 43.1603,48.89L 38.8431,53.2072C 37.4763,54.574 37.4763,57.2901 38.8431,58.6569C 39.1865,59.0003 38.0589,58.75 36.7917,58.75C 33.4528,58.75 30.2927,57.9845 27.4774,56.6193L 28.0833,42.9167 Z "/></symbol><symbol id="i-admin-tools" viewBox="0 0 1920 1920"><path d="m773.596 1069.654 711.086 711.085c39.632 39.632 104.336 39.632 144.078 0l138.276-138.385c19.268-19.269 29.888-44.778 29.888-71.93 0-27.26-10.62-52.77-29.888-72.039l-698.714-698.714 11.495-32.625c63.5-178.675 18.284-380.45-115.284-514.018-123.715-123.605-305.126-171.01-471.648-128.313l272.281 272.282c32.516 32.406 50.362 75.652 50.362 121.744 0 45.982-17.846 89.227-50.362 121.744L654.48 751.17c-67.222 67.003-176.375 67.003-243.488 0L138.711 478.889c-42.589 166.522 4.707 347.934 128.313 471.648 123.714 123.715 306.22 172.325 476.027 127.218l30.545-8.101ZM1556.611 1920c-54.084 0-108.168-20.692-149.333-61.857L740.095 1190.96c-198.162 41.712-406.725-19.269-550.475-163.019C14.449 852.771-35.256 582.788 65.796 356.27l32.406-72.696 390.194 390.193c24.414 24.305 64.266 24.305 88.68 0l110.687-110.686c11.824-11.934 18.283-27.59 18.283-44.34 0-16.751-6.46-32.516-18.283-44.34L297.569 84.207 370.265 51.8C596.893-49.252 866.875.453 1041.937 175.515c155.026 155.136 212.833 385.157 151.851 594.815l650.651 650.651c39.961 39.852 61.967 92.95 61.967 149.443 0 56.383-22.006 109.482-61.967 149.334l-138.275 138.385c-41.275 41.165-95.36 61.857-149.553 61.857Z" fill-rule="evenodd"/></symbol><symbol id="i-stadium" viewBox="0 0 415.506 415.506"><path d="M383.272,110.52l0.002-0.646l-3.484-0.011l-0.086,27.448c-8.281-6.856-17.703-12.51-26.766-17.017 c-23.309-11.592-48.772-18.684-74.508-23.022l0.041-13.047c12.619-10.885,23.938,5.021,32.303-10.692 c-19.652,0.258-15.338-11.771-32.234-10.734l0.002-0.646l-3.484-0.011l-0.109,34.548c-6.285-0.999-12.58-1.838-18.861-2.541 c-35.063-3.924-70.861-3.619-105.82,1.212c-3.229,0.446-6.465,0.94-9.705,1.463l-0.109-34.682l-3.484,0.011l0.002,0.646 c-16.897-1.037-12.582,10.993-32.234,10.734c8.363,15.713,19.684-0.193,32.301,10.692l0.043,13.168 c-29.039,4.941-58.164,13.233-83.584,28.047c-5.867,3.419-11.984,7.537-17.688,12.285l-0.088-27.863l-3.484,0.011l0.002,0.646 C15.338,109.481,19.654,121.512,0,121.254c8.367,15.712,19.685-0.192,32.303,10.693l0.029,8.801 c-12.324,11.22-21.863,25.568-21.074,42.402c0.912,19.49,12.287,34.646,26.885,46.248v27.828c-5.445-4.65-9.631-9.446-12.393-13.967 c-1.525-2.488-2.686-4.849-3.545-6.978c-0.828-2.137-1.412-4.026-1.752-5.592c-0.346-1.563-0.578-2.787-0.672-3.617 c-0.111-0.833-0.168-1.263-0.168-1.263s-0.033,0.433-0.096,1.271c-0.072,0.841-0.129,2.098-0.059,3.742 c0.156,3.262,0.719,8.221,3.197,14.016c1.211,2.896,2.832,6.002,4.924,9.176c2.078,3.184,4.682,6.381,7.674,9.584 c0.918,0.976,1.891,1.945,2.889,2.91v25.319c-5.445-4.65-9.631-9.445-12.393-13.966c-1.525-2.488-2.686-4.849-3.545-6.978 c-0.828-2.136-1.412-4.026-1.752-5.592c-0.346-1.563-0.578-2.788-0.672-3.617c-0.111-0.833-0.168-1.263-0.168-1.263 s-0.033,0.433-0.096,1.271c-0.072,0.841-0.129,2.098-0.059,3.742c0.156,3.262,0.719,8.22,3.199,14.016 c1.211,2.895,2.832,6.001,4.924,9.176c2.078,3.184,4.682,6.38,7.674,9.583c0.918,0.975,1.889,1.943,2.887,2.908l0.74,0.701 c5.4,5.107,11.889,10.04,19.26,14.613c4.549,2.825,9.438,5.5,14.594,8.053c5.16,2.543,10.615,4.894,16.285,7.137 c11.363,4.416,23.65,8.211,36.555,11.218c6.445,1.538,13.053,2.835,19.764,3.979c0.332,0.057,0.666,0.107,0.998,0.163l1.918,6.39 l4.053-1.216l4.051-1.216l-14.377-47.884c44.209-11.229,87.334-11.229,131.541,0l-14.377,47.883l4.053,1.217l4.051,1.217 l1.918-6.389c0.332-0.056,0.668-0.107,0.998-0.164c6.713-1.144,13.32-2.442,19.766-3.979c12.902-3.007,25.191-6.802,36.555-11.218 c5.668-2.243,11.125-4.594,16.285-7.137c5.154-2.553,10.045-5.228,14.592-8.053c7.371-4.573,13.859-9.506,19.262-14.613l0.74-0.701 c0.998-0.964,1.969-1.933,2.885-2.908c6.031-6.369,10.244-12.928,12.615-18.751c2.439-5.813,3.068-10.751,3.188-14.023 c0.063-1.648,0.012-2.912-0.063-3.743c-0.063-0.838-0.096-1.271-0.096-1.271s-0.059,0.43-0.17,1.263 c-0.096,0.84-0.322,2.057-0.676,3.616c-0.348,1.564-0.939,3.451-1.758,5.59c-0.846,2.132-2.012,4.492-3.551,6.972 c-1.555,2.471-3.467,5.074-5.824,7.667c-1.926,2.099-4.109,4.223-6.551,6.309v-25.321c0.998-0.965,1.971-1.934,2.887-2.91 c6.029-6.369,10.244-12.929,12.613-18.752c2.439-5.813,3.068-10.751,3.188-14.023c0.063-1.648,0.012-2.913-0.063-3.743 c-0.063-0.838-0.096-1.271-0.096-1.271s-0.059,0.43-0.17,1.263c-0.096,0.84-0.322,2.057-0.676,3.616 c-0.348,1.565-0.939,3.451-1.756,5.59c-0.846,2.132-2.012,4.492-3.551,6.972c-1.557,2.471-3.467,5.074-5.824,7.667 c-1.926,2.1-4.111,4.224-6.553,6.31V229.77c14.756-11.677,26.125-26.96,27.268-46.711c-0.061-17.35-9.113-31.51-21.455-42.729 l0.025-8.384c12.619-10.885,23.938,5.019,32.303-10.693C395.852,121.512,400.168,109.481,383.272,110.52z M280.027,114.548 c16.605,3.143,32.943,7.585,48.641,13.701c14,5.455,31.211,13.355,43.342,24.885l-66.66,41.398 c-13.203-10.172-34.381-18.08-59.785-22.076L280.027,114.548z M229.93,108.653c13.213,0.727,26.494,2.042,39.658,4.104 l-34.686,58.282c-8.693-0.95-17.787-1.458-27.148-1.458c-9.363,0-18.455,0.507-27.15,1.458l-34.693-58.297 C173.648,108.351,201.9,107.111,229.93,108.653z M55.637,143.732c23.703-15.661,52.072-24.007,79.842-29.186l34.463,57.909 c-25.404,3.997-46.582,11.904-59.785,22.076l-66.695-41.421C47.25,149.625,51.412,146.522,55.637,143.732z M85.145,316.543 c-7.936-2.711-15.35-5.71-22.109-8.982c-4.535-2.154-8.732-4.49-12.617-6.872c-0.814-0.498-1.605-1.004-2.389-1.513v-24.268 c3.15,2.375,6.525,4.688,10.111,6.914c4.549,2.825,9.439,5.5,14.594,8.053c3.973,1.958,8.123,3.801,12.41,5.569V316.543z M85.145,281.943c-7.936-2.711-15.352-5.711-22.111-8.983c-4.535-2.154-8.73-4.49-12.615-6.872 c-0.816-0.497-1.605-1.004-2.389-1.513v-28.113c3.461,2.231,7,4.297,10.545,6.205c8.537,4.595,17.439,8.505,26.57,11.873V281.943z M76.422,232.545c-13.803-6.317-27.742-14.164-37.881-25.706c-4.895-5.57-11.996-16.036-10.539-24.222 c0.709-3.98,1.832-10.702,4.355-15.745c1.236-2.247,2.668-4.369,4.242-6.385l66.076,41.036c-4.676,5.438-7.244,11.331-7.244,17.49 c0,9.679,6.328,18.706,17.252,26.33C100.236,242.043,88.055,237.868,76.422,232.545z M128.746,327.655 c-11.809-2.156-23.133-4.828-33.715-7.97v-20.436c9.649,3.467,19.881,6.496,30.543,8.981c3.219,0.768,6.479,1.476,9.771,2.135 l5.803,19.328C136.967,329.063,132.828,328.379,128.746,327.655z M320.477,319.685c-10.582,3.143-21.906,5.814-33.717,7.97 c-4.08,0.724-8.221,1.408-12.402,2.039l5.803-19.328c3.293-0.659,6.553-1.367,9.772-2.135c10.664-2.485,20.896-5.515,30.545-8.981 V319.685z M320.477,285.085c-10.582,3.142-21.906,5.814-33.715,7.97c-3.631,0.644-7.309,1.256-11.021,1.828 c-45.701-11.633-90.273-11.633-135.975,0c-3.711-0.572-7.389-1.184-11.02-1.828c-11.811-2.155-23.133-4.828-33.715-7.97v-27.131 c20.076,6.438,41.053,10.423,61.723,12.957c34.283,4.202,69.221,4.148,103.496-0.104c20.242-2.512,40.645-6.456,60.227-12.713 V285.085z M367.478,299.177c-0.783,0.509-1.574,1.015-2.391,1.513c-3.885,2.382-8.08,4.717-12.615,6.872 c-6.76,3.271-14.176,6.27-22.109,8.982v-21.099c4.285-1.769,8.438-3.611,12.41-5.569c5.154-2.552,10.045-5.228,14.592-8.053 c3.588-2.226,6.963-4.54,10.113-6.914V299.177z M367.478,264.575c-0.783,0.509-1.574,1.016-2.389,1.513 c-3.885,2.382-8.08,4.717-12.615,6.872c-6.76,3.272-14.176,6.272-22.111,8.983V254.69c8.365-3.068,16.555-6.584,24.469-10.653 c4.268-2.193,8.52-4.607,12.646-7.247V264.575z M387.141,182.557c-0.145,15.047-13.639,29.256-26.842,38.099 c-17.16,11.493-36.879,19.13-57.113,24.43c10.701-7.569,16.889-16.503,16.889-26.074c0-6.158-2.566-12.052-7.242-17.49 l65.863-40.903C383.428,166.971,386.568,174.235,387.141,182.557z"/></symbol><symbol id="i-warn-triangle-filled" viewBox="0 0 1024 1024"><path d="M928.99 755.83 574.6 203.25c-12.89-20.16-36.76-32.58-62.6-32.58s-49.71 12.43-62.6 32.58L95.01 755.83c-12.91 20.12-12.9 44.91.01 65.03 12.92 20.12 36.78 32.51 62.59 32.49h708.78c25.82.01 49.68-12.37 62.59-32.49 12.91-20.12 12.92-44.91.01-65.03zM554.67 768h-85.33v-85.33h85.33V768zm0-426.67v298.66h-85.33V341.32l85.33.01z" fill="currentColor"/></symbol></svg>
+<header><img class="logo" id="lg" alt="Goldman Bank"><h1>GOLDMAN BANK</h1><span id="who"></span><button class="g" id="th" onclick="setTheme(root.dataset.theme==='dark'?'light':'dark')" title="Mode clair / sombre"></button></header>
+<main id="app"></main>
+<div id="toast"></div>
+<script>
+const SUPABASE_URL = 'https://xltoguuexvbeqnueijsc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_HAAjELuSARQFozbTgOfFHw_Sl5kkKdd';
+const CUR = '€';
+
+const $ = s => document.querySelector(s);
+const LOGO = 'data:image/jpeg;base64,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';
+const OK = typeof supabase !== 'undefined' && !/COLLE_ICI/.test(SUPABASE_URL + SUPABASE_KEY);
+const sb = OK ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+const ic = n => `<svg class="ic"><use href="#i-${n}"/></svg>`;
+const root = document.documentElement;
+const SUN = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>';
+function setTheme(t) { root.dataset.theme = t; try { localStorage.setItem('gb-theme', t); } catch (e) {} $('#th').innerHTML = t === 'dark' ? SUN : MOON; }
+{
+  let t; try { t = localStorage.getItem('gb-theme'); } catch (e) {}
+  setTheme(t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  $('#lg').src = LOGO; document.head.insertAdjacentHTML('beforeend', `<link rel="icon" href="${LOGO}">`);
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n).toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' ' + CUR;
+const SRC = {game: 'Jeu', site: 'Site', system: 'Système'};
+const KIND = {personal: 'Personnel', joint: 'Joint', business: 'Entreprise'};
+const SET = {loan_rate_personal: 'Taux crédit perso (%)', loan_rate_joint: 'Taux crédit joint (%)', loan_rate_business: 'Taux crédit entreprise (%)',
+  loan_max_days: 'Durée max (jours)', loan_max_amount: 'Montant max', loan_max_active: 'Crédits actifs max', offline_repay_days: 'Jours d\'absence avant remboursement auto'};
+let me, cur, tab = 'bank', settings = {}, plans = [], adm = null;
+
+function toast(m) { const t = $('#toast'); t.innerHTML = ic('warn-triangle-filled') + esc(m); t.style.display = 'block'; clearTimeout(t.t); t.t = setTimeout(() => t.style.display = 'none', 3500); }
+async function rpc(fn, args) {
+  const {data, error} = await sb.rpc(fn, args);
+  if (error) { toast(error.message); return null; }
+  if (data && data.ok === false) { toast(data.error || 'Erreur'); return null; }
+  return data ?? true;
+}
+const val = id => $('#' + id).value;
+const num = id => parseFloat(String(val(id)).replace(',', '.'));
+const acc = () => me.accounts.find(a => a.id === cur) || me.accounts[0];
+const isOwner = () => acc() && acc().role === 'owner';
+
+// ---------- Connexion ----------
+function authView(msg) {
+  $('#who').innerHTML = '';
+  $('#app').innerHTML = `<div class="card c"><img class="big" src="${LOGO}" alt=""><h2>Connexion</h2>
+    <input id="em" type="email" placeholder="nom.prenom@gmail.com"><input id="pw" type="password" placeholder="Mot de passe (6 caractères min.)">
+    <div class="row"><button onclick="auth(false)">Se connecter</button><button class="g" onclick="auth(true)">Créer un compte</button></div>
+    <p class="mut">${esc(msg || '')}</p></div>
+    <div class="card c"><h2>${ic('admin')}Accès admin</h2><p class="mut">Sans compte : entre simplement le code admin.</p>
+    <input id="ac" type="password" placeholder="Code admin" onkeydown="if(event.key==='Enter')adminLogin()"><button onclick="adminLogin()">${ic('admin')}Entrer</button></div>`;
+}
+async function auth(signup) {
+  const c = {email: val('em').trim(), password: val('pw')};
+  const {data, error} = signup ? await sb.auth.signUp(c) : await sb.auth.signInWithPassword(c);
+  if (error) return toast(error.message);
+  if (signup && !data.session) return authView('Compte créé : confirme ton mail puis connecte-toi.');
+  load();
+}
+async function adminCode() { const c = prompt('Code d\'accès admin'); if (c && await rpc('site_claim_admin', {p_code: c})) { toast('Accès admin activé.'); load(); } }
+async function adminLogin() {
+  const code = val('ac'); if (!code) return;
+  const {data: {session}} = await sb.auth.getSession(); let made = false;
+  if (!session) {
+    const {error} = await sb.auth.signInAnonymously();
+    if (error) return toast(/anonymous/i.test(error.message) ? 'Active « Allow anonymous sign-ins » dans Supabase (Authentication > Sign In / Providers).' : error.message);
+    made = true;
+  }
+  if (await rpc('site_claim_admin', {p_code: code})) load(); else if (made) await sb.auth.signOut();
+}
+async function logout() { await sb.auth.signOut(); authView(); }
+
+// ---------- Chargement ----------
+function configView() {
+  $('#app').innerHTML = `<div class="card c"><img class="big" src="${LOGO}" alt=""><h2>Configuration requise</h2>
+    <p class="mut">${typeof supabase === 'undefined' ? 'La librairie Supabase n\'a pas pu se charger (connexion ou bloqueur de pub ?).' : 'Colle ton URL Supabase et ta clé anon dans les deux constantes en haut du script de index.html.'}</p></div>`;
+}
+async function load() {
+  if (!sb) return configView();
+  const {data: {session}} = await sb.auth.getSession();
+  if (!session) return authView();
+  me = await rpc('site_me'); if (!me) return;
+  $('#who').innerHTML = `<span class="mut">${esc(session.user.email || 'Accès admin')}</span> ${me.is_admin ? '' : `<button class="g" onclick="adminCode()">${ic('admin')}Admin</button>`}<button class="g" onclick="logout()">Déconnexion</button>`;
+  if (!me.steam && !me.is_admin) return linkView();
+  const [s, p] = await Promise.all([sb.from('settings').select('*'), sb.from('plans').select('*').order('price')]);
+  settings = Object.fromEntries((s.data || []).map(r => [r.key, r.value])); plans = p.data || [];
+  if (!me.accounts.find(a => a.id === cur)) cur = me.accounts[0]?.id;
+  render();
+}
+function linkView() {
+  $('#app').innerHTML = `<div class="card c"><h2>Lier ton compte au jeu</h2>
+    <p class="mut">En jeu, demande un code de liaison à la banque, puis entre-le ici (valable 15 min).</p>
+    <input id="code" placeholder="CODE" maxlength="6"><button onclick="link()">Lier</button></div>`;
+}
+async function link() { if (await rpc('link_account', {p_code: val('code')})) load(); }
+
+// ---------- Rendu ----------
+async function render() {
+  const tabs = [['bank', 'Ma banque', 'gold-bar'], ['loans', 'Crédits', 'new-document'], ['plan', 'Abonnement', 'upgrade']];
+  if (acc() && acc().kind !== 'personal') tabs.push(['members', 'Membres', 'people']);
+  if (me.is_admin) tabs.push(['admin', 'Admin', 'admin']);
+  if (!me.accounts.length && me.is_admin) { tabs.length = 0; tabs.push(['admin', 'Admin', 'admin']); tab = 'admin'; }
+  if (!tabs.find(t => t[0] === tab)) tab = 'bank';
+  const a = acc();
+  $('#app').innerHTML = `<div class="card" ${me.accounts.length ? '' : 'hidden'}><div class="mut">Compte actif</div>
+    <select onchange="cur=this.value;render()">${me.accounts.map(x => `<option value="${x.id}" ${x.id === cur ? 'selected' : ''}>${esc(x.name)} — ${KIND[x.kind]}</option>`).join('')}</select></div>
+    <nav>${tabs.map(t => `<button class="${t[0] === tab ? 'on' : ''}" onclick="tab='${t[0]}';render()">${ic(t[2])}${t[1]}</button>`).join('')}</nav><div id="tabc"></div>`;
+  const el = $('#tabc');
+  if (tab === 'admin') return adminView(el);
+  if (!a) { el.innerHTML = '<div class="card">Aucun compte. Connecte-toi une fois en jeu.</div>'; return; }
+  if (tab === 'bank') return bankView(el, a);
+  if (tab === 'loans') return loansView(el, a);
+  if (tab === 'plan') return planView(el, a);
+  if (tab === 'members') return membersView(el, a);
+}
+
+async function bankView(el, a) {
+  const tx = await rpc('site_transactions', {p_account: a.id, p_limit: 100}) || [];
+  el.innerHTML = `<div class="card hero"><div class="mut">${ic(a.kind === 'business' ? 'stadium' : 'gold-bar')}${esc(a.name)} · ${KIND[a.kind]}</div>
+    <div class="bal">${fmt(a.balance)}</div><div class="chips"><span class="chip">${a.kind === 'business' ? 'ID' : 'IBAN'} ${esc(a.iban)}</span><span class="chip gold">${esc(a.plan)}</span></div></div>
+    <div class="card"><h2>${ic('people-right')}Envoyer de l'argent</h2><div class="row">
+    <input id="ti" placeholder="IBAN ou ID (ENT-xxxxxx)"><input id="ta" type="number" min="0" step="0.01" placeholder="Montant"><input id="tn" placeholder="Note (facultatif)">
+    <button onclick="send()">${ic('people-right')}Envoyer</button></div></div>
+    <div class="card"><h2>${ic('stats')}Transactions</h2>${txList(tx) || '<span class="mut">Aucune transaction.</span>'}</div>`;
+}
+const txList = tx => tx.map(t => `<div class="tx"><div>${esc(t.other_name || (t.kind === 'plan' ? 'Abonnement' : t.kind))}
+  <span class="tag">${SRC[t.source] || t.source}</span><span class="tag">${esc(t.kind)}</span>
+  <div class="mut">${t.other_iban ? esc(t.other_iban) + ' · ' : ''}${new Date(t.created_at).toLocaleString('fr-FR')}${t.note ? ' · ' + esc(t.note) : ''}</div></div>
+  <b class="${t.dir}">${t.dir === 'out' ? '−' : '+'}${fmt(t.amount)}</b></div>`).join('');
+async function send() {
+  if (!(num('ta') > 0)) return toast('Montant invalide.');
+  const r = await rpc('site_transfer', {p_from: cur, p_to_iban: val('ti'), p_amount: num('ta'), p_note: val('tn') || null});
+  if (r) { toast('Virement envoyé à ' + r.to_name); load(); }
+}
+
+async function loansView(el, a) {
+  const ls = await rpc('site_loans', {p_account: a.id}) || [];
+  const rate = a.loan_rate ?? settings['loan_rate_' + a.kind];
+  el.innerHTML = `<div class="card"><h2>${ic('new-document')}Demander un crédit</h2><div class="mut">Taux : ${rate} % · max ${settings.loan_max_days} jours</div>
+    <div class="row"><input id="la" type="number" min="1" placeholder="Montant"><input id="ld" type="number" min="1" placeholder="Durée (jours)"><button onclick="loanReq()">Demander</button></div></div>
+    <div class="card"><h2>Crédits en cours</h2>${ls.map(l => `<div class="tx"><div>Crédit #${l.id} <div class="mut">Reste ${fmt(l.remaining)} sur ${fmt(l.total_due)} (${l.rate} %) · échéance ${new Date(l.due_at).toLocaleDateString('fr-FR')}</div></div>
+    <div class="row"><input id="r${l.id}" type="number" step="0.01" value="${l.remaining}" style="width:110px"><button onclick="repay(${l.id})">Rembourser</button></div></div>`).join('') || '<span class="mut">Aucun crédit actif.</span>'}</div>`;
+}
+async function loanReq() { if (await rpc('site_loan_request', {p_account: cur, p_amount: num('la'), p_days: parseInt(val('ld'))})) { toast('Crédit accordé.'); load(); } }
+async function repay(id) { if (await rpc('site_loan_repay', {p_loan: id, p_amount: num('r' + id)})) { toast('Remboursement effectué.'); load(); } }
+
+function planView(el, a) {
+  el.innerHTML = `<div class="grid">${plans.map(p => `<div class="card ${p.plan === a.plan ? 'sel' : ''}"><h2>${ic('upgrade')}${esc(p.label)}</h2>
+    <div class="bal" style="font-size:22px">${p.price > 0 ? fmt(p.price) : 'Gratuit'}</div><p class="mut">${esc(p.perks)}</p>
+    ${p.plan === a.plan ? '<b>Actif</b>' : isOwner() ? `<button onclick="setPlan('${p.plan}')">Choisir</button>` : '<span class="mut">Titulaire requis</span>'}</div>`).join('')}</div>`;
+}
+async function setPlan(p) { if (confirm('Changer d\'abonnement ?') && await rpc('site_set_plan', {p_account: cur, p_plan: p})) { toast('Abonnement mis à jour.'); load(); } }
+
+async function membersView(el, a) {
+  const ms = await rpc('site_members', {p_account: a.id}) || [];
+  el.innerHTML = `<div class="card"><h2>${ic('people')}Membres de ${esc(a.name)}</h2>${ms.map(m => `<div class="tx"><div>${esc(m.name || m.steam_id)} <span class="tag">${m.role === 'owner' ? 'Titulaire' : 'Membre'}</span>
+    <div class="mut">${esc(m.iban || '')}</div></div>${isOwner() && m.role === 'member' ? `<button class="g" onclick="rmMember('${esc(m.steam_id)}')">Retirer</button>` : ''}</div>`).join('')}
+    ${isOwner() ? `<div class="row"><input id="mi" placeholder="IBAN de la personne à ajouter"><button onclick="addMember()">${ic('people-plus-one')}Ajouter</button></div>` : ''}</div>`;
+}
+async function addMember() { if (await rpc('site_add_member', {p_account: cur, p_iban: val('mi')})) { toast('Membre ajouté.'); render(); } }
+async function rmMember(s) { if (confirm('Retirer ce membre ?') && await rpc('site_remove_member', {p_account: cur, p_steam: s})) render(); }
+
+// ---------- Admin ----------
+async function adminView(el) {
+  const {data: accs} = await sb.from('accounts').select('*').order('kind').order('name');
+  adm = accs || [];
+  const d = adm.find(x => x.id === window.admId);
+  el.innerHTML = `<div class="card"><h2>${ic('admin-tools')}Taux et limites</h2><div class="grid">${Object.entries(SET).map(([k, l]) => `<label class="mut">${l}<input data-k="${k}" type="number" step="0.01" value="${settings[k] ?? ''}" style="width:100%"></label>`).join('')}</div>
+    <div class="row"><button onclick="saveSettings()">${ic('save')}Enregistrer</button></div></div>
+    <div class="card"><h2>${ic('stadium')}Créer un compte entreprise</h2><div class="row"><input id="bn" placeholder="Nom"><input id="bo" placeholder="IBAN du propriétaire"><input id="br" type="number" step="0.01" placeholder="Taux % (facultatif)"><button onclick="mkBiz()">Créer</button></div></div>
+    <div class="card"><h2>${ic('people-magnify')}Tous les comptes (${adm.length})</h2><input id="q" placeholder="Rechercher nom / IBAN / ID" oninput="filt()" style="width:100%;margin-bottom:8px">
+    <table><tr><th>Nom</th><th>Type</th><th>IBAN / ID</th><th>Solde</th></tr><tbody id="al"></tbody></table></div><div id="det"></div>`;
+  filt(); if (d) detail(d.id);
+}
+function filt() {
+  const q = val('q').toLowerCase();
+  $('#al').innerHTML = adm.filter(a => (a.name + a.iban).toLowerCase().includes(q)).map(a =>
+    `<tr class="cl" onclick="detail('${a.id}')"><td>${esc(a.name)}</td><td>${KIND[a.kind]}</td><td>${esc(a.iban)}</td><td>${fmt(a.balance)}</td></tr>`).join('');
+}
+async function detail(id) {
+  window.admId = id; const a = adm.find(x => x.id === id);
+  const [tx, ms] = await Promise.all([rpc('site_transactions', {p_account: id, p_limit: 200}), rpc('site_members', {p_account: id})]);
+  $('#det').innerHTML = `<div class="card sel"><h2>${esc(a.name)} — ${esc(a.iban)} — ${fmt(a.balance)}</h2>
+    <div class="mut">Membres : ${(ms || []).map(m => esc(m.name || m.steam_id) + ' (' + m.role + ')').join(', ')}</div>
+    <div class="row"><input id="ar" type="number" step="0.01" placeholder="Taux perso % (vide = défaut)" value="${a.loan_rate ?? ''}"><input id="am" type="number" placeholder="Crédit max (vide = défaut)" value="${a.loan_max ?? ''}">
+    <select id="ap">${plans.map(p => `<option value="${p.plan}" ${p.plan === a.plan ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}</select><button onclick="saveAcc('${id}')">${ic('save')}Enregistrer</button></div>
+    <div class="row"><input id="cr" type="number" step="0.01" placeholder="Ajouter (+) ou retirer (−)"><input id="cn" placeholder="Motif"><button onclick="credit('${id}')">Ajuster le solde</button></div>
+    <h2 style="margin-top:14px">Transactions</h2>${txList(tx || []) || '<span class="mut">Aucune.</span>'}</div>`;
+  $('#det').scrollIntoView({behavior: 'smooth'});
+}
+async function saveSettings() {
+  for (const i of document.querySelectorAll('[data-k]')) if (i.value !== '' && !(await rpc('site_admin_set', {p_key: i.dataset.k, p_val: parseFloat(i.value)}))) return;
+  toast('Réglages enregistrés.'); load();
+}
+const nz = id => val(id) === '' ? null : num(id);
+async function saveAcc(id) { if (await rpc('site_admin_account', {p_account: id, p_rate: nz('ar'), p_max: nz('am'), p_plan: val('ap')})) { toast('Compte mis à jour.'); load(); } }
+async function credit(id) { if (num('cr') && await rpc('site_admin_credit', {p_account: id, p_amount: num('cr'), p_note: val('cn') || 'Ajustement Goldman Bank'})) { toast('Solde ajusté.'); load(); } }
+async function mkBiz() { if (await rpc('site_admin_business', {p_name: val('bn'), p_owner_iban: val('bo'), p_rate: nz('br')})) { toast('Entreprise créée.'); load(); } }
+
+sb && sb.auth.onAuthStateChange((e) => { if (e === 'SIGNED_OUT') authView(); });
+setInterval(() => { if (me && !document.hidden && !['admin'].includes(tab) && !document.activeElement.matches('input,select')) load(); }, 20000);
+load();
+</script>
+</body>
+</html>
