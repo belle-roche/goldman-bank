@@ -140,19 +140,24 @@ function linkView() {
 async function link() { if (await rpc('link_account', {p_code: val('code')})) load(); }
 
 // ---------- Rendu ----------
+let mode = null;
+const linkCard = () => `<div class="card"><h2>${ic('people-plus-one')}Lier mon compte perso au jeu</h2>
+  <p class="mut">En jeu, demande un code de liaison à la banque, puis entre-le ici (valable 15 min).</p>
+  <div class="row"><input id="code" placeholder="CODE" maxlength="6"><button onclick="link()">Lier</button></div></div>`;
 async function render() {
-  const tabs = [['bank', 'Ma banque', 'gold-bar'], ['loans', 'Crédits', 'new-document'], ['plan', 'Abonnement', 'upgrade']];
-  if (acc() && acc().kind !== 'personal') tabs.push(['members', 'Membres', 'people']);
-  if (me.is_admin) tabs.push(['admin', 'Admin', 'admin']);
-  if (!me.accounts.length && me.is_admin) { tabs.length = 0; tabs.push(['admin', 'Admin', 'admin']); tab = 'admin'; }
-  if (!tabs.find(t => t[0] === tab)) tab = 'bank';
+  const adminOn = me.is_admin && mode !== 'perso';
+  mode = adminOn ? 'admin' : 'perso';
+  const tabs = adminOn ? [] : [['bank', 'Ma banque', 'gold-bar'], ['loans', 'Crédits', 'new-document'], ['plan', 'Abonnement', 'upgrade']];
+  if (!adminOn && acc() && acc().kind !== 'personal') tabs.push(['members', 'Membres', 'people']);
+  if (!adminOn && !tabs.find(t => t[0] === tab)) tab = 'bank';
   const a = acc();
-  $('#app').innerHTML = `<div class="card" ${me.accounts.length ? '' : 'hidden'}><div class="mut">Compte actif</div>
+  const sw = me.is_admin ? `<nav>${[['admin', 'Mode admin', 'admin'], ['perso', 'Mode perso', 'gold-bar']].map(m => `<button class="${m[0] === mode ? 'on' : ''}" onclick="mode='${m[0]}';render()">${ic(m[2])}${m[1]}</button>`).join('')}</nav>` : '';
+  $('#app').innerHTML = `${sw}<div class="card" ${!adminOn && me.accounts.length ? '' : 'hidden'}><div class="mut">Compte actif</div>
     <select onchange="cur=this.value;render()">${me.accounts.map(x => `<option value="${x.id}" ${x.id === cur ? 'selected' : ''}>${esc(x.name)} — ${KIND[x.kind]}</option>`).join('')}</select></div>
-    <nav>${tabs.map(t => `<button class="${t[0] === tab ? 'on' : ''}" onclick="tab='${t[0]}';render()">${ic(t[2])}${t[1]}</button>`).join('')}</nav><div id="tabc"></div>`;
+    <nav ${adminOn ? 'style="display:none"' : ''}>${tabs.map(t => `<button class="${t[0] === tab ? 'on' : ''}" onclick="tab='${t[0]}';render()">${ic(t[2])}${t[1]}</button>`).join('')}</nav><div id="tabc"></div>`;
   const el = $('#tabc');
-  if (tab === 'admin') return adminView(el);
-  if (!a) { el.innerHTML = '<div class="card">Aucun compte. Connecte-toi une fois en jeu.</div>'; return; }
+  if (adminOn) return adminView(el);
+  if (!a) { el.innerHTML = me.steam ? '<div class="card">Aucun compte. Connecte-toi une fois en jeu.</div>' : linkCard(); return; }
   if (tab === 'bank') return bankView(el, a);
   if (tab === 'loans') return loansView(el, a);
   if (tab === 'plan') return planView(el, a);
@@ -243,7 +248,7 @@ async function credit(id) { if (num('cr') && await rpc('site_admin_credit', {p_a
 async function mkBiz() { if (await rpc('site_admin_business', {p_name: val('bn'), p_owner_iban: val('bo'), p_rate: nz('br')})) { toast('Entreprise créée.'); load(); } }
 
 sb && sb.auth.onAuthStateChange((e) => { if (e === 'SIGNED_OUT') authView(); });
-setInterval(() => { if (me && !document.hidden && !['admin'].includes(tab) && !document.activeElement.matches('input,select')) load(); }, 20000);
+setInterval(() => { if (me && !document.hidden && mode !== 'admin' && !document.activeElement.matches('input,select')) load(); }, 20000);
 load();
 </script>
 </body>
