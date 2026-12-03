@@ -90,20 +90,23 @@ const isOwner = () => acc() && acc().role === 'owner';
 function authView(msg) {
   $('#who').innerHTML = '';
   $('#app').innerHTML = `<div class="card c"><img class="big" src="${LOGO}" alt=""><h2>Connexion</h2>
-    <input id="em" type="email" placeholder="nom.prenom@gmail.com"><input id="pw" type="password" placeholder="Mot de passe (6 caractères min.)">
+    <input id="nm" placeholder="Nom RP" autocomplete="family-name"><input id="pn" placeholder="Prénom RP" autocomplete="given-name"><input id="pw" type="password" placeholder="Mot de passe (6 caractères min.)">
     <div class="row"><button onclick="auth(false)">Se connecter</button><button class="g" onclick="auth(true)">Créer un compte</button></div>
     <p class="mut">${esc(msg || '')}</p></div>
     <div class="card c"><h2>${ic('admin')}Accès admin</h2><p class="mut">Sans compte : entre simplement le code admin.</p>
     <input id="ac" type="password" placeholder="Code admin" onkeydown="if(event.key==='Enter')adminLogin()"><button onclick="adminLogin()">${ic('admin')}Entrer</button></div>`;
 }
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 async function auth(signup) {
-  const c = {email: val('em').trim(), password: val('pw')};
+  const n = slug(val('nm')), pr = slug(val('pn'));
+  if (!n || !pr) return toast('Entre ton nom RP et ton prénom RP.');
+  const c = {email: n + '.' + pr + '@gmail.com', password: val('pw')};
+  if (signup) c.options = {data: {nom: val('nm').trim(), prenom: val('pn').trim()}};
   const {data, error} = signup ? await sb.auth.signUp(c) : await sb.auth.signInWithPassword(c);
-  if (error) return toast(error.message);
-  if (signup && !data.session) return authView('Compte créé : confirme ton mail puis connecte-toi.');
+  if (error) return toast(/invalid login/i.test(error.message) ? 'Nom, prénom ou mot de passe incorrect.' : /already|registered/i.test(error.message) ? 'Ce nom et ce prénom sont déjà inscrits.' : error.message);
+  if (signup && !data.session) return authView('Compte créé, mais la confirmation e-mail est encore activée dans Supabase : désactive-la, puis connecte-toi.');
   load();
 }
-async function adminCode() { const c = prompt('Code d\'accès admin'); if (c && await rpc('site_claim_admin', {p_code: c})) { toast('Accès admin activé.'); load(); } }
 async function adminLogin() {
   const code = val('ac'); if (!code) return;
   const {data: {session}} = await sb.auth.getSession(); let made = false;
@@ -126,7 +129,7 @@ async function load() {
   const {data: {session}} = await sb.auth.getSession();
   if (!session) return authView();
   me = await rpc('site_me'); if (!me) return;
-  $('#who').innerHTML = `<span class="mut">${esc(session.user.email || 'Accès admin')}</span> ${me.is_admin ? '' : `<button class="g" onclick="adminCode()">${ic('admin')}Admin</button>`}<button class="g" onclick="logout()">Déconnexion</button>`;
+  $('#who').innerHTML = `<span class="mut">${esc(((m) => m.prenom ? m.prenom + ' ' + m.nom : 'Accès admin')(session.user.user_metadata || {}))}</span> ${me.is_admin ? '' : `<button class="g" onclick="adminCode()">${ic('admin')}Admin</button>`}<button class="g" onclick="logout()">Déconnexion</button>`;
   if (!me.steam && !me.is_admin) return linkView();
   const [s, p] = await Promise.all([sb.from('settings').select('*'), sb.from('plans').select('*').order('price')]);
   settings = Object.fromEntries((s.data || []).map(r => [r.key, r.value])); plans = p.data || [];
