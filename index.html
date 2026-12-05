@@ -6,19 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Goldman Bank</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0c;--card:#15151a;--line:#26262e;--gold:#d4af37;--gold2:#f3d98a;--tx:#f2f2f4;--mut:#9a9aa6;--red:#ff6b62;--grn:#4ade80;--inp:#0e0e12;--hd:rgba(10,10,12,.8);--glow:rgba(212,175,55,.13);--sh:0 8px 30px rgba(0,0,0,.45);color-scheme:dark}
-[data-theme=light]{--bg:#f6f3ec;--card:#fff;--line:#e8e1cf;--gold:#b8860b;--gold2:#d9b44a;--tx:#1c1c20;--mut:#6c6c77;--red:#c62828;--grn:#1b8a3d;--inp:#faf8f3;--hd:rgba(246,243,236,.85);--glow:rgba(184,134,11,.12);--sh:0 8px 28px rgba(80,60,10,.12);color-scheme:light}
+:root{--bg:#0a0a0c;--card:#15151a;--line:#26262e;--gold:#d4af37;--gold2:#f3d98a;--tx:#f2f2f4;--mut:#9a9aa6;--red:#ff6b62;--grn:#4ade80;--inp:#0e0e12;--hd:rgba(10,10,12,.8);--glow:rgba(212,175,55,.13);--alt:#0e0e12;--sh:0 8px 30px rgba(0,0,0,.45);color-scheme:dark}
+[data-theme=light]{--bg:#f6f3ec;--card:#fff;--line:#e8e1cf;--gold:#b8860b;--gold2:#d9b44a;--tx:#1c1c20;--mut:#6c6c77;--red:#c62828;--grn:#1b8a3d;--inp:#faf8f3;--hd:rgba(246,243,236,.85);--glow:rgba(184,134,11,.12);--alt:#f1efe8;--sh:0 8px 28px rgba(80,60,10,.12);color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(900px 420px at 50% -8%,var(--glow),transparent),var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh;transition:background .25s,color .25s}
+body{margin:0;background:radial-gradient(900px 420px at 50% -8%,var(--glow),transparent),var(--bg);color:var(--tx);font:15px/1.5 Barlow,system-ui,sans-serif;min-height:100vh;transition:background .25s,color .25s}
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 20px;background:var(--hd);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .logo{width:44px;height:44px;border-radius:12px;border:1px solid var(--gold)}
-h1{font:700 23px 'Cormorant Garamond',Georgia,serif;letter-spacing:4px;color:var(--gold);margin:0;flex:1}
+h1{font:700 23px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:4px;color:var(--gold);margin:0;flex:1}
 #who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
 main{max-width:940px;margin:0 auto;padding:20px 16px 60px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:var(--sh)}
-h2{display:flex;align-items:center;font:700 19px 'Cormorant Garamond',Georgia,serif;letter-spacing:.5px;margin:0 0 12px;color:var(--gold)}
+h2{display:flex;align-items:center;font:700 19px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.5px;margin:0 0 12px;color:var(--gold)}
 input,select,button{font:inherit;padding:10px 13px;border-radius:11px;border:1px solid var(--line);background:var(--inp);color:var(--tx);max-width:100%;transition:.15s}
 input:focus,select:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px var(--glow)}
 button{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;border:0;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
@@ -28,7 +28,7 @@ button:hover{filter:brightness(1.08);transform:translateY(-1px)}button.g{backgro
 nav{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px}nav button{background:var(--card);color:var(--mut);border:1px solid var(--line);white-space:nowrap}
 nav button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;border-color:transparent}
 .hero{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--gold2),transparent 60%,var(--gold)) border-box;border:1.5px solid transparent}
-.bal{font:700 46px/1.1 'Cormorant Garamond',Georgia,serif;margin:6px 0 12px}.mut{color:var(--mut);font-size:13px}
+.bal{font:700 46px/1.1 'Barlow Condensed','Arial Narrow',sans-serif;margin:6px 0 12px}.mut{color:var(--mut);font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 11px;background:var(--inp)}.chip.gold{color:var(--gold);border-color:var(--gold);text-transform:capitalize}
 .tx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
 .in{color:var(--grn)}.out{color:var(--red)}.tag{font-size:11px;background:var(--inp);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-left:6px}
@@ -38,6 +38,34 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px 6px;border-top:1px s
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--gold);padding:11px 18px;border-radius:12px;display:none;max-width:90%;box-shadow:var(--sh);z-index:9}
 .c{max-width:400px;margin:40px auto;text-align:center}.c input{width:100%;margin-bottom:10px}.c .row{justify-content:center}.big{width:130px;height:130px;border-radius:26px;border:1px solid var(--gold);margin-bottom:10px}.c h2{justify-content:center}
 @media(max-width:560px){.bal{font-size:36px}h1{font-size:18px;letter-spacing:2px}#who .mut{display:none}}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+.nl{color:var(--mut);text-decoration:none;font-size:14px;padding:6px 8px}.nl:hover{color:var(--gold)}
+.land section{margin:70px 0}.land h3{font:700 32px/1.2 'Barlow Condensed','Arial Narrow',sans-serif;text-align:center;margin:0 0 6px}.land .sub{text-align:center;color:var(--mut);margin:0 0 26px}
+.heroL{text-align:center;padding:50px 10px 10px}.heroL .big{width:150px;height:150px;border-radius:32px;box-shadow:0 0 60px var(--glow)}
+.heroL h2{font-size:54px;letter-spacing:6px;justify-content:center;margin:8px 0}.heroL p{max-width:560px;margin:0 auto 22px;color:var(--mut);font-size:17px}.heroL .row{justify-content:center}
+.feat h2{font-size:18px}.feat p{margin:0;color:var(--mut);font-size:14px}.step b{font:700 34px 'Barlow Condensed','Arial Narrow',sans-serif;color:var(--gold)}
+.plan .price{font:700 24px 'Barlow Condensed','Arial Narrow',sans-serif;margin-bottom:6px}.plan .price .mut{display:block;font:400 13px Inter,sans-serif}
+.perks{list-style:none;padding:0;margin:10px 0 0}.perks li{padding:5px 0 5px 24px;position:relative;font-size:14px}.perks li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:700px){.nl{display:none}.heroL h2{font-size:34px;letter-spacing:3px}}
+body{overflow-x:hidden}h2{font-size:23px}h1{font-size:27px;letter-spacing:3px;flex:0 0 auto;margin-right:10px}.bal{font-size:58px}
+#who{flex:1;justify-content:flex-end}.pills{display:flex;gap:4px;margin-right:auto}
+.pill{color:var(--tx);text-decoration:none;font-weight:600;padding:9px 15px;border-radius:11px}.pill:hover,.pill.on{background:var(--glow);color:var(--gold)}
+main.home{max-width:none;padding:0}.full{width:100vw;margin-left:calc(50% - 50vw)}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero2{background:radial-gradient(800px 420px at 80% 30%,rgba(212,175,55,.18),transparent),linear-gradient(180deg,#0a0a0c,#101015);color:#f2f2f4;padding:70px 0 90px}
+.hero2 .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.hero2 h2{display:block;font:800 clamp(46px,7vw,86px)/.98 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:0;color:#fff;margin:0 0 18px}.hero2 h2 em{font-style:normal;color:var(--gold2)}
+.hero2 p{font-size:19px;color:#b6b6c0;max-width:560px;margin:0 0 26px}.hero2 .row{margin:0 0 44px}.hero2 button.g{background:transparent;color:#fff;border:1px solid #4a4a55}
+.stats{display:flex;flex-wrap:wrap;gap:36px}.stats b{display:block;font:800 46px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:#fff}.stats span{color:#9a9aa6;font-size:14px}
+.stripe{height:16px;background:repeating-linear-gradient(135deg,#d4af37 0 18px,#0a0a0c 18px 36px)}
+.ticket{background:#fff;color:#0a0a0c;border-radius:22px;padding:26px 28px;transform:rotate(-1.5deg);box-shadow:0 20px 60px rgba(0,0,0,.55);position:relative}
+.ticket:before,.ticket:after{content:"";position:absolute;top:44%;width:26px;height:26px;border-radius:50%;background:#0c0c10}.ticket:before{left:-13px}.ticket:after{right:-13px}
+.th{display:flex;justify-content:space-between;align-items:baseline}.th h4{font:800 32px 'Barlow Condensed','Arial Narrow',sans-serif;margin:0}.th span{color:#6c6c77;font-size:14px}
+.dash{border-top:2px dashed #d5d0c0;margin:14px 0}.tr{display:flex;justify-content:space-between;gap:10px;padding:7px 0}.tr b{font:700 24px 'Barlow Condensed','Arial Narrow',sans-serif}
+.tax{display:flex;justify-content:space-around;text-align:center}.tax b{display:block;font:800 36px 'Barlow Condensed','Arial Narrow',sans-serif;color:#9a7410}.tax span{color:#6c6c77;font-size:14px}.ticket p{font-size:13px;color:#6c6c77;margin:12px 0 0}
+.lsec{background:var(--alt);padding:60px 0 10px}.lsec section{margin:0 0 56px}.lsec h3{font:800 44px/1.1 'Barlow Condensed','Arial Narrow',sans-serif;margin:0 0 8px;text-align:left}.lsec .sub{text-align:left;margin:0 0 22px}
+.step b{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:#0a0a0c;color:var(--gold2);border:1px solid var(--gold);font:800 30px 'Barlow Condensed','Arial Narrow',sans-serif;margin-bottom:10px}
+@media(max-width:860px){.hero2 .wrap{grid-template-columns:1fr}.ticket{transform:none}.pills{display:none}}
 </style>
 
 </head>
@@ -88,11 +116,13 @@ const isOwner = () => acc() && acc().role === 'owner';
 
 // ---------- Connexion ----------
 function authView(msg) {
+  $('#app').classList.remove('home');
+  if (!sb) return configView();
   $('#who').innerHTML = '';
   $('#app').innerHTML = `<div class="card c"><img class="big" src="${LOGO}" alt=""><h2>Connexion</h2>
     <input id="nm" placeholder="Nom RP" autocomplete="family-name"><input id="pn" placeholder="Prénom RP" autocomplete="given-name"><input id="pw" type="password" placeholder="Mot de passe (6 caractères min.)">
     <div class="row"><button onclick="auth(false)">Se connecter</button><button class="g" onclick="auth(true)">Créer un compte</button></div>
-    <p class="mut">${esc(msg || '')}</p></div>
+    <p class="mut">${esc(msg || '')}</p><button class="g" onclick="homeView()">← Retour à l'accueil</button></div>
     <div class="card c"><h2>${ic('admin')}Accès admin</h2><p class="mut">Sans compte : entre simplement le code admin.</p>
     <input id="ac" type="password" placeholder="Code admin" onkeydown="if(event.key==='Enter')adminLogin()"><button onclick="adminLogin()">${ic('admin')}Entrer</button></div>`;
 }
@@ -117,17 +147,56 @@ async function adminLogin() {
   }
   if (await rpc('site_claim_admin', {p_code: code})) load(); else if (made) await sb.auth.signOut();
 }
-async function logout() { await sb.auth.signOut(); authView(); }
+async function logout() { await sb.auth.signOut(); homeView(); }
 
 // ---------- Chargement ----------
+const DEFAULT_PLANS = [
+  {plan: 'basic', label: 'Normale', price: 0, monthly_price: 0, perks: 'Aucun avantage'},
+  {plan: 'premium', label: 'Premium', price: 500, monthly_price: 500, perks: 'Accès prioritaire aux fonds de la banque|Plafond de débit de carte relevé|Taxes sur les achats réduites : 20 % → 12,5 %'},
+  {plan: 'golden', label: 'Golden', price: 1000, monthly_price: 1000, perks: "Crédit jusqu'à 1 000 000 €, remboursable sous 40 jours|Accès prioritaire aux fonds de la banque|Taxes sur les achats réduites : 20 % → 5 %|Aucun plafond de retrait ni de dépenses"}];
+const perksHtml = p => `<ul class="perks">${String(p.perks).split('|').map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+const priceHtml = p => p.price > 0 ? `${eur(p.price)}<span class="mut">à l'ouverture, puis ${eur(p.monthly_price ?? p.price)} / mois</span>` : 'Gratuite';
+const planCards = l => l.map(p => `<div class="card plan ${p.plan === 'golden' ? 'sel' : ''}"><h2>${ic('upgrade')}${esc(p.label)}</h2><div class="price">${priceHtml(p)}</div>${perksHtml(p)}</div>`).join('');
+const FEATS = [['people', 'Comptes personnels', 'Un compte par joueur, avec son IBAN, lié à ton personnage en jeu.'], ['stadium', 'Comptes entreprise', 'Gère le compte de ton entreprise et ajoute tes employés en quelques clics.'],
+  ['people-right', 'Virements instantanés', 'Envoie de l\'argent à un autre IBAN ou à une entreprise, depuis le site ou en jeu.'], ['new-document', 'Crédits', 'Un crédit perso ou entreprise, avec un taux clair et un remboursement simple.'],
+  ['stats', 'Suivi en direct', 'Ton solde et tes transactions sont les mêmes sur le site et dans le jeu.'], ['admin', 'Sécurisé', 'Chaque opération est vérifiée et enregistrée par la banque.']];
+const eur = n => Number(n).toLocaleString('fr-FR') + ' ' + CUR;
+const pc = n => String(n).replace('.', ',') + ' %';
+[20, 12.5, 5].forEach((t, k) => DEFAULT_PLANS[k].tax_rate = t);
+const ticket = l => `<div class="ticket"><div class="th"><h4>Grille tarifaire</h4><span>Cartes Goldman</span></div><div class="dash"></div>
+  ${l.filter(p => p.price > 0).map(p => `<div class="tr"><span>${esc(p.label)} · ouverture + par mois</span><b>${eur(p.price)} + ${eur(p.monthly_price ?? p.price)}</b></div>`).join('')}
+  <div class="dash"></div><div class="tax">${l.map(p => `<div><b>${pc(p.tax_rate ?? 20)}</b><span>${esc(p.label)}</span></div>`).join('')}</div>
+  <p>Taxe sur tes achats selon ta carte. Les cartes payantes sont prélevées chaque mois.</p></div>`;
+async function homeView() {
+  $('#app').classList.add('home');
+  $('#who').innerHTML = `<span class="pills"><a class="pill on" href="#top">Accueil</a><a class="pill" href="#services">Services</a><a class="pill" href="#cartes">Cartes</a><a class="pill" href="#etapes">Démarrer</a></span><button onclick="authView()">${ic('people')}Espace client</button>`;
+  $('#app').innerHTML = `<div id="top"></div><div class="hero2 full"><div class="wrap"><div>
+    <h2>Votre argent mérite une <em>vraie banque</em>.</h2><p>Comptes, virements, crédits et cartes : consultez votre solde et vos transactions en direct, sur le site comme en jeu.</p>
+    <div class="row"><button onclick="authView()">${ic('people')}Espace client</button><button class="g" onclick="location.hash='#cartes'">${ic('upgrade')}Découvrir les cartes</button></div>
+    <div class="stats"><div><b>3</b><span>cartes au choix</span></div><div><b>1 000 000 ${CUR}</b><span>de crédit max (Golden)</span></div><div><b>40 j</b><span>pour rembourser (Golden)</span></div></div></div>
+    <div id="tk">${ticket(DEFAULT_PLANS)}</div></div></div><div class="stripe full"></div>
+    <div class="lsec full"><div class="wrap">
+    <section id="etapes"><h3>Comment ça marche</h3><p class="sub mut">Trois étapes, c'est tout.</p>
+      <div class="grid"><div class="card step"><b>1</b><h2>Va en jeu</h2><p class="mut">Ton compte bancaire est créé automatiquement à ta première connexion.</p></div>
+      <div class="card step"><b>2</b><h2>Lie ton compte</h2><p class="mut">Demande un code de liaison en jeu, puis crée ton espace client avec ton nom RP et ton prénom RP.</p></div>
+      <div class="card step"><b>3</b><h2>Gère ton argent</h2><p class="mut">Virements, crédits, cartes et suivi de tes transactions, où que tu sois.</p></div></div></section>
+    <section id="services"><h3>Nos services</h3><p class="sub mut">Tout ce qu'il faut pour gérer ton argent.</p>
+      <div class="grid">${FEATS.map(f => `<div class="card feat"><h2>${ic(f[0])}${f[1]}</h2><p>${f[2]}</p></div>`).join('')}</div></section>
+    <section id="cartes"><h3>Nos cartes</h3><p class="sub mut">Choisis la carte qui te correspond.</p><div class="grid" id="cg">${planCards(DEFAULT_PLANS)}</div></section>
+    <footer>© Goldman Bank · La banque du serveur Nova Life</footer></div></div>`;
+  if (sb) { const {data} = await sb.from('plans').select('*').order('price');
+    if (data && data.length && $('#cg')) { $('#cg').innerHTML = planCards(data); $('#tk').innerHTML = ticket(data); } }
+}
 function configView() {
+  $('#app').classList.remove('home');
   $('#app').innerHTML = `<div class="card c"><img class="big" src="${LOGO}" alt=""><h2>Configuration requise</h2>
     <p class="mut">${typeof supabase === 'undefined' ? 'La librairie Supabase n\'a pas pu se charger (connexion ou bloqueur de pub ?).' : 'Colle ton URL Supabase et ta clé anon dans les deux constantes en haut du script de index.html.'}</p></div>`;
 }
 async function load() {
-  if (!sb) return configView();
+  $('#app').classList.remove('home');
+  if (!sb) return homeView();
   const {data: {session}} = await sb.auth.getSession();
-  if (!session) return authView();
+  if (!session) return homeView();
   me = await rpc('site_me'); if (!me) return;
   $('#who').innerHTML = `<span class="mut">${esc(((m) => m.prenom ? m.prenom + ' ' + m.nom : 'Accès admin')(session.user.user_metadata || {}))}</span> ${me.is_admin ? '' : `<button class="g" onclick="adminCode()">${ic('admin')}Admin</button>`}<button class="g" onclick="logout()">Déconnexion</button>`;
   if (!me.steam && !me.is_admin) return linkView();
@@ -200,7 +269,7 @@ async function repay(id) { if (await rpc('site_loan_repay', {p_loan: id, p_amoun
 
 function planView(el, a) {
   el.innerHTML = `<div class="grid">${plans.map(p => `<div class="card ${p.plan === a.plan ? 'sel' : ''}"><h2>${ic('upgrade')}${esc(p.label)}</h2>
-    <div class="bal" style="font-size:22px">${p.price > 0 ? fmt(p.price) : 'Gratuit'}</div><p class="mut">${esc(p.perks)}</p>
+    <div class="price plan">${priceHtml(p)}</div>${perksHtml(p)}
     ${p.plan === a.plan ? '<b>Actif</b>' : isOwner() ? `<button onclick="setPlan('${p.plan}')">Choisir</button>` : '<span class="mut">Titulaire requis</span>'}</div>`).join('')}</div>`;
 }
 async function setPlan(p) { if (confirm('Changer d\'abonnement ?') && await rpc('site_set_plan', {p_account: cur, p_plan: p})) { toast('Abonnement mis à jour.'); load(); } }
@@ -251,7 +320,7 @@ async function saveAcc(id) { if (await rpc('site_admin_account', {p_account: id,
 async function credit(id) { if (num('cr') && await rpc('site_admin_credit', {p_account: id, p_amount: num('cr'), p_note: val('cn') || 'Ajustement Goldman Bank'})) { toast('Solde ajusté.'); load(); } }
 async function mkBiz() { if (await rpc('site_admin_business', {p_name: val('bn'), p_owner_iban: val('bo'), p_rate: nz('br')})) { toast('Entreprise créée.'); load(); } }
 
-sb && sb.auth.onAuthStateChange((e) => { if (e === 'SIGNED_OUT') authView(); });
+sb && sb.auth.onAuthStateChange((e) => { if (e === 'SIGNED_OUT') homeView(); });
 setInterval(() => { if (me && !document.hidden && mode !== 'admin' && !document.activeElement.matches('input,select')) load(); }, 20000);
 load();
 </script>
