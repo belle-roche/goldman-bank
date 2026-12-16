@@ -66,6 +66,18 @@ main.home{max-width:none;padding:0}.full{width:100vw;margin-left:calc(50% - 50vw
 .lsec{background:var(--alt);padding:60px 0 10px}.lsec section{margin:0 0 56px}.lsec h3{font:800 44px/1.1 'Barlow Condensed','Arial Narrow',sans-serif;margin:0 0 8px;text-align:left}.lsec .sub{text-align:left;margin:0 0 22px}
 .step b{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:#0a0a0c;color:var(--gold2);border:1px solid var(--gold);font:800 30px 'Barlow Condensed','Arial Narrow',sans-serif;margin-bottom:10px}
 @media(max-width:860px){.hero2 .wrap{grid-template-columns:1fr}.ticket{transform:none}.pills{display:none}}
+.hair{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.fan{position:relative;height:370px;max-width:430px;margin:0 auto;width:100%}
+.bc{position:absolute;width:min(360px,84vw);aspect-ratio:1.586;border-radius:22px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;box-shadow:0 18px 50px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.16);transition:transform .35s}
+.b1{top:0;left:54px;background:linear-gradient(135deg,#3b3b44,#16161a);transform:rotate(7deg)}
+.b2{top:62px;left:28px;background:linear-gradient(135deg,#9aa6bb,#2b3342);transform:rotate(1.5deg)}
+.b3{top:126px;left:0;background:linear-gradient(135deg,#f6e3a1,#c9a227 55%,#7a5a08);color:#1a1405;transform:rotate(-5deg)}
+.fan:hover .b1{transform:rotate(10deg) translate(14px,-8px)}.fan:hover .b3{transform:rotate(-7deg) translate(-8px,8px)}
+.bt{display:flex;align-items:center;gap:10px}.bt img{width:34px;height:34px;border-radius:9px}.bt b{font:800 20px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:3px}
+.chip2{width:46px;height:34px;border-radius:8px;background:linear-gradient(135deg,#f6e3a1,#b8944a)}.bn{letter-spacing:3px;font-size:17px;opacity:.85}
+.bb{display:flex;justify-content:space-between;align-items:center;font:700 24px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:2px;text-transform:uppercase}.bb .ic{margin:0;width:26px;height:26px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;cursor:pointer}.chk input{width:auto;margin-top:3px;flex:none}
+.off{opacity:.55;cursor:not-allowed}
 </style>
 
 </head>
@@ -82,7 +94,7 @@ const CUR = '€';
 const $ = s => document.querySelector(s);
 const LOGO = 'data:image/jpeg;base64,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';
 const OK = typeof supabase !== 'undefined' && !/COLLE_ICI/.test(SUPABASE_URL + SUPABASE_KEY);
-const sb = OK ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+const sb = OK ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth: {persistSession: true, autoRefreshToken: true}}) : null;
 const ic = n => `<svg class="ic"><use href="#i-${n}"/></svg>`;
 const root = document.documentElement;
 const SUN = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -99,7 +111,7 @@ const fmt = n => Number(n).toLocaleString('fr-FR', {minimumFractionDigits: 2, ma
 const SRC = {game: 'Jeu', site: 'Site', system: 'Système'};
 const KIND = {personal: 'Personnel', joint: 'Joint', business: 'Entreprise'};
 const SET = {loan_rate_personal: 'Taux crédit perso (%)', loan_rate_joint: 'Taux crédit joint (%)', loan_rate_business: 'Taux crédit entreprise (%)',
-  loan_max_days: 'Durée max (jours)', loan_max_amount: 'Montant max', loan_max_active: 'Crédits actifs max', offline_repay_days: 'Jours d\'absence avant remboursement auto'};
+  loan_max_days: 'Durée max (jours)', loan_max_amount: 'Montant max', loan_max_active: 'Crédits actifs max', offline_repay_days: 'Jours d\'absence avant remboursement auto', starting_capital: 'Capital de départ des nouveaux comptes'};
 let me, cur, tab = 'bank', settings = {}, plans = [], adm = null;
 
 function toast(m) { const t = $('#toast'); t.innerHTML = ic('warn-triangle-filled') + esc(m); t.style.display = 'block'; clearTimeout(t.t); t.t = setTimeout(() => t.style.display = 'none', 3500); }
@@ -115,16 +127,18 @@ const acc = () => me.accounts.find(a => a.id === cur) || me.accounts[0];
 const isOwner = () => acc() && acc().role === 'owner';
 
 // ---------- Connexion ----------
-function authView(msg) {
+function authView(msg, mode) {
   $('#app').classList.remove('home');
   if (!sb) return configView();
+  const su = mode === 'signup';
   $('#who').innerHTML = '';
-  $('#app').innerHTML = `<div class="card c"><img class="big" src="${LOGO}" alt=""><h2>Connexion</h2>
+  $('#app').innerHTML = `<div class="card c"><img class="big" src="${LOGO}" alt=""><h2>${su ? 'Ouvrir mon compte' : 'Connexion'}</h2>
     <input id="nm" placeholder="Nom RP" autocomplete="family-name"><input id="pn" placeholder="Prénom RP" autocomplete="given-name"><input id="pw" type="password" placeholder="Mot de passe (6 caractères min.)">
-    <div class="row"><button onclick="auth(false)">Se connecter</button><button class="g" onclick="auth(true)">Créer un compte</button></div>
-    <p class="mut">${esc(msg || '')}</p><button class="g" onclick="homeView()">← Retour à l'accueil</button></div>
-    <div class="card c"><h2>${ic('admin')}Accès admin</h2><p class="mut">Sans compte : entre simplement le code admin.</p>
-    <input id="ac" type="password" placeholder="Code admin" onkeydown="if(event.key==='Enter')adminLogin()"><button onclick="adminLogin()">${ic('admin')}Entrer</button></div>`;
+    <div class="row"><button onclick="auth(${su})">${su ? 'Continuer' : 'Se connecter'}</button></div>
+    <p class="mut">${esc(msg || '')}</p><p class="mut">${su ? 'Déjà client ?' : 'Pas encore de compte ?'} <a href="#" onclick="authView('', '${su ? 'login' : 'signup'}');return false" style="color:var(--gold)">${su ? 'Se connecter' : 'Ouvrir mon compte'}</a></p>
+    <button class="g" onclick="homeView()">← Retour à l'accueil</button></div>
+    ${su ? '' : `<div class="card c"><h2>${ic('admin')}Accès admin</h2><p class="mut">Sans compte : entre simplement le code admin. La session reste connectée sur cet appareil.</p>
+    <input id="ac" type="password" placeholder="Code admin" onkeydown="if(event.key==='Enter')adminLogin()"><button onclick="adminLogin()">${ic('admin')}Entrer</button></div>`}`;
 }
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 async function auth(signup) {
@@ -154,38 +168,46 @@ const DEFAULT_PLANS = [
   {plan: 'basic', label: 'Normale', price: 0, monthly_price: 0, perks: 'Aucun avantage'},
   {plan: 'premium', label: 'Premium', price: 500, monthly_price: 500, perks: 'Accès prioritaire aux fonds de la banque|Plafond de débit de carte relevé|Taxes sur les achats réduites : 20 % → 12,5 %'},
   {plan: 'golden', label: 'Golden', price: 1000, monthly_price: 1000, perks: "Crédit jusqu'à 1 000 000 €, remboursable sous 40 jours|Accès prioritaire aux fonds de la banque|Taxes sur les achats réduites : 20 % → 5 %|Aucun plafond de retrait ni de dépenses"}];
+const cardsOpen = () => Number(settings.cards_enabled ?? 0) === 1;
+const soonTag = p => p.price > 0 && !cardsOpen() ? '<span class="tag">Bientôt disponible</span>' : '';
 const perksHtml = p => `<ul class="perks">${String(p.perks).split('|').map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 const priceHtml = p => p.price > 0 ? `${eur(p.price)}<span class="mut">à l'ouverture, puis ${eur(p.monthly_price ?? p.price)} / mois</span>` : 'Gratuite';
-const planCards = l => l.map(p => `<div class="card plan ${p.plan === 'golden' ? 'sel' : ''}"><h2>${ic('upgrade')}${esc(p.label)}</h2><div class="price">${priceHtml(p)}</div>${perksHtml(p)}</div>`).join('');
-const FEATS = [['people', 'Comptes personnels', 'Un compte par joueur, avec son IBAN, lié à ton personnage en jeu.'], ['stadium', 'Comptes entreprise', 'Gère le compte de ton entreprise et ajoute tes employés en quelques clics.'],
-  ['people-right', 'Virements instantanés', 'Envoie de l\'argent à un autre IBAN ou à une entreprise, depuis le site ou en jeu.'], ['new-document', 'Crédits', 'Un crédit perso ou entreprise, avec un taux clair et un remboursement simple.'],
-  ['stats', 'Suivi en direct', 'Ton solde et tes transactions sont les mêmes sur le site et dans le jeu.'], ['admin', 'Sécurisé', 'Chaque opération est vérifiée et enregistrée par la banque.']];
+const planCards = l => l.map(p => `<div class="card plan ${p.plan === 'golden' ? 'sel' : ''}"><h2>${ic('upgrade')}${esc(p.label)}</h2><div class="price">${priceHtml(p)}</div>${soonTag(p)}${perksHtml(p)}</div>`).join('');
+const FEATS = [['people', 'Comptes personnels', 'Un compte par joueur, avec son IBAN, ouvert en quelques secondes.'], ['stadium', 'Comptes entreprise', 'Gère le compte de ton entreprise et ajoute tes employés en quelques clics.'],
+  ['people-right', 'Virements instantanés', 'Envoie de l\'argent à un autre IBAN ou à une entreprise, en quelques clics.'], ['new-document', 'Crédits', 'Un crédit perso ou entreprise, avec un taux clair et un remboursement simple.'],
+  ['stats', 'Suivi en direct', 'Ton solde et tes transactions sont mis à jour en temps réel.'], ['admin', 'Sécurisé', 'Chaque opération est vérifiée et enregistrée par la banque.']];
 const eur = n => Number(n).toLocaleString('fr-FR') + ' ' + CUR;
 const pc = n => String(n).replace('.', ',') + ' %';
 [20, 12.5, 5].forEach((t, k) => DEFAULT_PLANS[k].tax_rate = t);
-const ticket = l => `<div class="ticket"><div class="th"><h4>Grille tarifaire</h4><span>Cartes Goldman</span></div><div class="dash"></div>
-  ${l.filter(p => p.price > 0).map(p => `<div class="tr"><span>${esc(p.label)} · ouverture + par mois</span><b>${eur(p.price)} + ${eur(p.monthly_price ?? p.price)}</b></div>`).join('')}
-  <div class="dash"></div><div class="tax">${l.map(p => `<div><b>${pc(p.tax_rate ?? 20)}</b><span>${esc(p.label)}</span></div>`).join('')}</div>
-  <p>Taxe sur tes achats selon ta carte. Les cartes payantes sont prélevées chaque mois.</p></div>`;
+const bcard = (c, label) => `<div class="bc ${c}"><div class="bt"><img src="${LOGO}" alt=""><b>GOLDMAN BANK</b></div><div class="chip2"></div><div class="bn">•••• •••• •••• 0000</div><div class="bb"><span>${label}</span>${ic('upgrade')}</div></div>`;
 async function homeView() {
   $('#app').classList.add('home');
-  $('#who').innerHTML = `<span class="pills"><a class="pill on" href="#top">Accueil</a><a class="pill" href="#services">Services</a><a class="pill" href="#cartes">Cartes</a><a class="pill" href="#etapes">Démarrer</a></span><button onclick="authView()">${ic('people')}Espace client</button>`;
+  $('#who').innerHTML = `<span class="pills"><a class="pill on" href="#top">Accueil</a><a class="pill" href="#services">Services</a><a class="pill" href="#cartes">Cartes</a><a class="pill" href="#etapes">Démarrer</a></span>`;
   $('#app').innerHTML = `<div id="top"></div><div class="hero2 full"><div class="wrap"><div>
-    <h2>Votre argent mérite une <em>vraie banque</em>.</h2><p>Comptes, virements, crédits et cartes : consultez votre solde et vos transactions en direct, sur le site comme en jeu.</p>
-    <div class="row"><button onclick="authView()">${ic('people')}Espace client</button><button class="g" onclick="location.hash='#cartes'">${ic('upgrade')}Découvrir les cartes</button></div>
-    <div class="stats"><div><b>3</b><span>cartes au choix</span></div><div><b>1 000 000 ${CUR}</b><span>de crédit max (Golden)</span></div><div><b>40 j</b><span>pour rembourser (Golden)</span></div></div></div>
-    <div id="tk">${ticket(DEFAULT_PLANS)}</div></div></div><div class="stripe full"></div>
+    <h2>Votre argent mérite une <em>vraie banque</em>.</h2><p>Ouvrez votre compte en quelques secondes et recevez <b class="sc">30&nbsp;000&nbsp;€</b> de capital de départ. Virements, crédits et cartes, tout se gère ici.</p>
+    <div class="row"><button onclick="authView('', 'signup')">${ic('people-plus-one')}Ouvrir mon compte</button><button class="g" onclick="location.hash='#cartes'">${ic('upgrade')}Découvrir les cartes</button></div>
+    <p class="mut" style="margin:-26px 0 38px">Déjà client ? <a href="#" onclick="authView();return false" style="color:var(--gold2)">Se connecter</a></p>
+    <div class="stats"><div><b class="sc">30&nbsp;000&nbsp;€</b><span>offerts à l'ouverture</span></div><div><b>3</b><span>cartes au choix</span></div><div><b>1 000 000 ${CUR}</b><span>de crédit max (Golden)</span></div></div></div>
+    <div class="fan">${bcard('b1', 'Normale')}${bcard('b2', 'Premium')}${bcard('b3', 'Golden')}</div></div></div><div class="hair full"></div>
     <div class="lsec full"><div class="wrap">
     <section id="etapes"><h3>Comment ça marche</h3><p class="sub mut">Trois étapes, c'est tout.</p>
-      <div class="grid"><div class="card step"><b>1</b><h2>Va en jeu</h2><p class="mut">Ton compte bancaire est créé automatiquement à ta première connexion.</p></div>
-      <div class="card step"><b>2</b><h2>Lie ton compte</h2><p class="mut">Demande un code de liaison en jeu, puis crée ton espace client avec ton nom RP et ton prénom RP.</p></div>
+      <div class="grid"><div class="card step"><b>1</b><h2>Crée ton espace</h2><p class="mut">Choisis ton nom RP, ton prénom RP et un mot de passe : c'est tout.</p></div>
+      <div class="card step"><b>2</b><h2>Choisis ta carte</h2><p class="mut">Normale, Premium ou Golden : ton compte est ouvert tout de suite, avec ton IBAN et ton capital de départ.</p></div>
       <div class="card step"><b>3</b><h2>Gère ton argent</h2><p class="mut">Virements, crédits, cartes et suivi de tes transactions, où que tu sois.</p></div></div></section>
     <section id="services"><h3>Nos services</h3><p class="sub mut">Tout ce qu'il faut pour gérer ton argent.</p>
       <div class="grid">${FEATS.map(f => `<div class="card feat"><h2>${ic(f[0])}${f[1]}</h2><p>${f[2]}</p></div>`).join('')}</div></section>
     <section id="cartes"><h3>Nos cartes</h3><p class="sub mut">Choisis la carte qui te correspond.</p><div class="grid" id="cg">${planCards(DEFAULT_PLANS)}</div></section>
+    <section id="partenaires" style="display:none"><h3>Nos partenaires cashback</h3><p class="sub mut">Paie chez nos partenaires : une partie de ton achat te revient.</p><div class="grid" id="pg"></div></section>
+    <section><div class="card" style="text-align:center;padding:38px 20px"><h3 style="text-align:center;margin:0 0 6px">Prêt à ouvrir votre compte ?</h3><p class="mut" style="margin:0 0 18px">Quelques secondes suffisent.</p>
+      <div class="row" style="justify-content:center"><button onclick="authView('', 'signup')">${ic('people-plus-one')}Ouvrir mon compte</button><button class="g" onclick="authView()">Se connecter</button></div></div></section>
     <footer>© Goldman Bank · La banque du serveur Nova Life</footer></div></div>`;
-  if (sb) { const {data} = await sb.from('plans').select('*').order('price');
-    if (data && data.length && $('#cg')) { $('#cg').innerHTML = planCards(data); $('#tk').innerHTML = ticket(data); } }
+  if (sb) {
+    const [pl, st, pt] = await Promise.all([sb.from('plans').select('*').order('price'), sb.from('settings').select('*').in('key', ['starting_capital', 'cards_enabled']), sb.rpc('public_partners')]);
+    if (st.data && st.data.length) { settings = {...settings, ...Object.fromEntries(st.data.map(x => [x.key, x.value]))}; document.querySelectorAll('.sc').forEach(e => e.textContent = eur(settings.starting_capital ?? 30000)); }
+    if (pl.data && pl.data.length && $('#cg')) $('#cg').innerHTML = planCards(pl.data);
+    else if ($('#cg')) $('#cg').innerHTML = planCards(DEFAULT_PLANS);
+    if (pt.data && pt.data.length && $('#pg')) { $('#partenaires').style.display = ''; $('#pg').innerHTML = pt.data.map(x => `<div class="card feat"><h2>${ic('stadium')}${esc(x.name)}</h2><p>ID : ${esc(x.id)}</p><p class="in"><b>${pc(x.rate)} de cashback</b></p></div>`).join(''); }
+  }
 }
 function configView() {
   $('#app').classList.remove('home');
@@ -198,6 +220,7 @@ async function load() {
   const {data: {session}} = await sb.auth.getSession();
   if (!session) return homeView();
   me = await rpc('site_me'); if (!me) return;
+  uMeta = session.user.user_metadata || {};
   $('#who').innerHTML = `<span class="mut">${esc(((m) => m.prenom ? m.prenom + ' ' + m.nom : 'Accès admin')(session.user.user_metadata || {}))}</span> ${me.is_admin ? '' : `<button class="g" onclick="adminCode()">${ic('admin')}Admin</button>`}<button class="g" onclick="logout()">Déconnexion</button>`;
   if (!me.steam && !me.is_admin) return linkView();
   const [s, p] = await Promise.all([sb.from('settings').select('*'), sb.from('plans').select('*').order('price')]);
@@ -205,21 +228,36 @@ async function load() {
   if (!me.accounts.find(a => a.id === cur)) cur = me.accounts[0]?.id;
   render();
 }
-function linkView() {
-  $('#app').innerHTML = `<div class="card c"><h2>Lier ton compte au jeu</h2>
-    <p class="mut">En jeu, demande un code de liaison à la banque, puis entre-le ici (valable 15 min).</p>
-    <input id="code" placeholder="CODE" maxlength="6"><button onclick="link()">Lier</button></div>`;
+async function linkView() {
+  if (!plans.length) {
+    const [p, s] = await Promise.all([sb.from('plans').select('*').order('price'), sb.from('settings').select('*')]);
+    plans = p.data && p.data.length ? p.data : DEFAULT_PLANS; settings = Object.fromEntries((s.data || []).map(r => [r.key, r.value]));
+  }
+  $('#app').innerHTML = `<div style="max-width:900px;margin:30px auto">${linkCard()}</div>`;
 }
-async function link() { if (await rpc('link_account', {p_code: val('code')})) load(); }
+let pickPlan = 'basic', uMeta = {};
+function selPlan(p) {
+  const q = (plans.length ? plans : DEFAULT_PLANS).find(x => x.plan === p);
+  if (q && q.price > 0 && !cardsOpen()) return toast('Les cartes payantes ne sont pas encore disponibles.');
+  pickPlan = p; document.querySelectorAll('.pc').forEach(e => e.classList.toggle('sel', e.dataset.p === p)); }
+async function openAcc() {
+  if (!val('rp').trim() || !val('rn').trim()) return toast('Entre ton prénom RP et ton nom RP.');
+  if (!$('#c1').checked || !$('#c2').checked) return toast('Tu dois accepter les deux conditions pour ouvrir un compte.');
+  if (await rpc('site_register', {p_name: val('rp').trim() + ' ' + val('rn').trim(), p_plan: pickPlan, p_accept: true})) load();
+}
 
 // ---------- Rendu ----------
-let mode = null;
-const linkCard = () => `<div class="card"><h2>${ic('people-plus-one')}Lier mon compte perso au jeu</h2>
-  <p class="mut">En jeu, demande un code de liaison à la banque, puis entre-le ici (valable 15 min).</p>
-  <div class="row"><input id="code" placeholder="CODE" maxlength="6"><button onclick="link()">Lier</button></div></div>`;
+let mode = (() => { try { return localStorage.getItem('gb-mode'); } catch (e) { return null; } })();
+const linkCard = () => `<div class="card"><h2>${ic('people-plus-one')}Ouvrir mon compte</h2>
+  <div class="row"><input id="rp" placeholder="Prénom RP" value="${esc(uMeta.prenom || '')}"><input id="rn" placeholder="Nom RP" value="${esc(uMeta.nom || '')}"></div>
+  <p class="mut" style="margin:16px 0 8px">Choisis ta carte :</p>
+  <div class="grid">${(plans.length ? plans : DEFAULT_PLANS).map(p => `<div class="card plan pc cl ${p.plan === pickPlan ? 'sel' : ''} ${p.price > 0 && !cardsOpen() ? 'off' : ''}" data-p="${p.plan}" onclick="selPlan('${p.plan}')"><h2>${ic('upgrade')}${esc(p.label)}</h2><div class="price">${priceHtml(p)}</div>${soonTag(p)}${perksHtml(p)}</div>`).join('')}</div>
+  <label class="chk"><input type="checkbox" id="c1"><span>J'accepte de recevoir mon capital de départ de <b>${eur(settings.starting_capital ?? 30000)}</b> sur mon nouveau compte. Les frais d'ouverture de la carte choisie en sont déduits.</span></label>
+  <label class="chk"><input type="checkbox" id="c2"><span>J'accepte que mes comptes et mes transactions puissent être consultés et surveillés par la banque dans le cadre d'une enquête ou de la lutte contre la fraude.</span></label>
+  <div class="row"><button onclick="openAcc()">${ic('people-plus-one')}Ouvrir mon compte</button></div></div>`;
 async function render() {
   const adminOn = me.is_admin && mode !== 'perso';
-  mode = adminOn ? 'admin' : 'perso';
+  mode = adminOn ? 'admin' : 'perso'; try { localStorage.setItem('gb-mode', mode); } catch (e) {}
   const tabs = adminOn ? [] : [['bank', 'Ma banque', 'gold-bar'], ['loans', 'Crédits', 'new-document'], ['plan', 'Abonnement', 'upgrade']];
   if (!adminOn && acc() && acc().kind !== 'personal') tabs.push(['members', 'Membres', 'people']);
   if (!adminOn && !tabs.find(t => t[0] === tab)) tab = 'bank';
@@ -239,11 +277,13 @@ async function render() {
 
 async function bankView(el, a) {
   const tx = await rpc('site_transactions', {p_account: a.id, p_limit: 100}) || [];
+  const {data: pt} = await sb.rpc('public_partners');
   el.innerHTML = `<div class="card hero"><div class="mut">${ic(a.kind === 'business' ? 'stadium' : 'gold-bar')}${esc(a.name)} · ${KIND[a.kind]}</div>
     <div class="bal">${fmt(a.balance)}</div><div class="chips"><span class="chip">${a.kind === 'business' ? 'ID' : 'IBAN'} ${esc(a.iban)}</span><span class="chip gold">${esc(a.plan)}</span></div></div>
     <div class="card"><h2>${ic('people-right')}Envoyer de l'argent</h2><div class="row">
     <input id="ti" placeholder="IBAN ou ID (ENT-xxxxxx)"><input id="ta" type="number" min="0" step="0.01" placeholder="Montant"><input id="tn" placeholder="Note (facultatif)">
     <button onclick="send()">${ic('people-right')}Envoyer</button></div></div>
+    ${pt && pt.length ? `<div class="card"><h2>${ic('stadium')}Partenaires cashback</h2>${pt.map(x => `<div class="tx"><div>${esc(x.name)}<div class="mut">ID : ${esc(x.id)}</div></div><b class="in">${pc(x.rate)}</b></div>`).join('')}</div>` : ''}
     <div class="card"><h2>${ic('stats')}Transactions</h2>${txList(tx) || '<span class="mut">Aucune transaction.</span>'}</div>`;
 }
 const txList = tx => tx.map(t => `<div class="tx"><div>${esc(t.other_name || (t.kind === 'plan' ? 'Abonnement' : t.kind))}
@@ -253,7 +293,7 @@ const txList = tx => tx.map(t => `<div class="tx"><div>${esc(t.other_name || (t.
 async function send() {
   if (!(num('ta') > 0)) return toast('Montant invalide.');
   const r = await rpc('site_transfer', {p_from: cur, p_to_iban: val('ti'), p_amount: num('ta'), p_note: val('tn') || null});
-  if (r) { toast('Virement envoyé à ' + r.to_name); load(); }
+  if (r) { toast('Virement envoyé à ' + r.to_name + (r.cashback ? ' · cashback ' + fmt(r.cashback) : '')); load(); }
 }
 
 async function loansView(el, a) {
@@ -270,7 +310,7 @@ async function repay(id) { if (await rpc('site_loan_repay', {p_loan: id, p_amoun
 function planView(el, a) {
   el.innerHTML = `<div class="grid">${plans.map(p => `<div class="card ${p.plan === a.plan ? 'sel' : ''}"><h2>${ic('upgrade')}${esc(p.label)}</h2>
     <div class="price plan">${priceHtml(p)}</div>${perksHtml(p)}
-    ${p.plan === a.plan ? '<b>Actif</b>' : isOwner() ? `<button onclick="setPlan('${p.plan}')">Choisir</button>` : '<span class="mut">Titulaire requis</span>'}</div>`).join('')}</div>`;
+    ${p.plan === a.plan ? '<b>Actif</b>' : p.price > 0 && !cardsOpen() ? '<span class="mut">Bientôt disponible</span>' : isOwner() ? `<button onclick="setPlan('${p.plan}')">Choisir</button>` : '<span class="mut">Titulaire requis</span>'}</div>`).join('')}</div>`;
 }
 async function setPlan(p) { if (confirm('Changer d\'abonnement ?') && await rpc('site_set_plan', {p_account: cur, p_plan: p})) { toast('Abonnement mis à jour.'); load(); } }
 
@@ -285,29 +325,38 @@ async function rmMember(s) { if (confirm('Retirer ce membre ?') && await rpc('si
 
 // ---------- Admin ----------
 async function adminView(el) {
-  const {data: accs} = await sb.from('accounts').select('*').order('kind').order('name');
-  adm = accs || [];
+  const [{data: accs}, {data: wr}, {data: prof}] = await Promise.all([sb.from('accounts').select('*').order('kind').order('name'), sb.from('account_watch').select('*'), sb.from('profiles').select('steam_id,accepted_terms_at')]);
+  adm = accs || []; window.wmap = Object.fromEntries((wr || []).map(w => [w.account_id, w])); window.consent = Object.fromEntries((prof || []).map(x => [x.steam_id, x.accepted_terms_at]));
   const d = adm.find(x => x.id === window.admId);
   el.innerHTML = `<div class="card"><h2>${ic('admin-tools')}Taux et limites</h2><div class="grid">${Object.entries(SET).map(([k, l]) => `<label class="mut">${l}<input data-k="${k}" type="number" step="0.01" value="${settings[k] ?? ''}" style="width:100%"></label>`).join('')}</div>
     <div class="row"><button onclick="saveSettings()">${ic('save')}Enregistrer</button></div></div>
+    <div class="card"><h2>${ic('upgrade')}Vente des cartes payantes</h2><p class="mut">Vente actuellement <b class="${cardsOpen() ? 'in' : 'out'}">${cardsOpen() ? 'OUVERTE' : 'FERMÉE'}</b>. Fermée : personne ne peut acheter Premium ou Golden (les prélèvements mensuels sont aussi en pause). Les cartes offertes par un admin restent possibles.</p>
+    <div class="row"><button class="${cardsOpen() ? 'g' : ''}" onclick="toggleCards()">${cardsOpen() ? 'Fermer la vente' : 'Ouvrir la vente'}</button></div></div>
     <div class="card"><h2>${ic('stadium')}Créer un compte entreprise</h2><div class="row"><input id="bn" placeholder="Nom"><input id="bo" placeholder="IBAN du propriétaire"><input id="br" type="number" step="0.01" placeholder="Taux % (facultatif)"><button onclick="mkBiz()">Créer</button></div></div>
-    <div class="card"><h2>${ic('people-magnify')}Tous les comptes (${adm.length})</h2><input id="q" placeholder="Rechercher nom / IBAN / ID" oninput="filt()" style="width:100%;margin-bottom:8px">
+    <div class="card"><h2>${ic('people-magnify')}Surveillance anti-fraude</h2><p class="mut">Dernières transactions de toute la banque, à partir d'un montant minimum.</p>
+    <div class="row"><input id="fm" type="number" placeholder="Montant minimum (ex. 10000)"><button onclick="fraud()">Voir les transactions</button></div><div id="fr"></div></div>
+    <div class="card"><h2>${ic('people-magnify')}Tous les comptes (${adm.length})</h2><label class="mut"><input type="checkbox" id="wf" onchange="filt()" style="width:auto"> Comptes sous surveillance uniquement (${Object.keys(window.wmap).length})</label><input id="q" placeholder="Rechercher nom / IBAN / ID" oninput="filt()" style="width:100%;margin-bottom:8px">
     <table><tr><th>Nom</th><th>Type</th><th>IBAN / ID</th><th>Solde</th></tr><tbody id="al"></tbody></table></div><div id="det"></div>`;
   filt(); if (d) detail(d.id);
 }
 function filt() {
   const q = val('q').toLowerCase();
-  $('#al').innerHTML = adm.filter(a => (a.name + a.iban).toLowerCase().includes(q)).map(a =>
-    `<tr class="cl" onclick="detail('${a.id}')"><td>${esc(a.name)}</td><td>${KIND[a.kind]}</td><td>${esc(a.iban)}</td><td>${fmt(a.balance)}</td></tr>`).join('');
+  $('#al').innerHTML = adm.filter(a => (a.name + a.iban).toLowerCase().includes(q) && (!$('#wf').checked || wmap[a.id])).map(a =>
+    `<tr class="cl" onclick="detail('${a.id}')"><td>${wmap[a.id] ? ic('people-magnify') : ''}${esc(a.name)}${a.cashback_rate > 0 ? `<span class="tag">cashback ${pc(a.cashback_rate)}</span>` : ''}</td><td>${KIND[a.kind]}</td><td>${esc(a.iban)}</td><td>${fmt(a.balance)}</td></tr>`).join('');
 }
 async function detail(id) {
   window.admId = id; const a = adm.find(x => x.id === id);
   const [tx, ms] = await Promise.all([rpc('site_transactions', {p_account: id, p_limit: 200}), rpc('site_members', {p_account: id})]);
   $('#det').innerHTML = `<div class="card sel"><h2>${esc(a.name)} — ${esc(a.iban)} — ${fmt(a.balance)}</h2>
     <div class="mut">Membres : ${(ms || []).map(m => esc(m.name || m.steam_id) + ' (' + m.role + ')').join(', ')}</div>
+    <div class="mut">Conditions acceptées : ${(c => c ? new Date(c).toLocaleString('fr-FR') : 'non enregistré')((ms || []).map(m => consent[m.steam_id]).find(Boolean))}</div>
+    <div class="row"><input id="wn" placeholder="Motif (enquête, fraude…)" value="${esc(wmap[id]?.note ?? '')}"><button class="${wmap[id] ? 'g' : ''}" onclick="setWatch('${id}', ${!wmap[id]})">${ic('people-magnify')}${wmap[id] ? 'Retirer la surveillance' : 'Mettre sous surveillance'}</button></div>
     <div class="row"><input id="ar" type="number" step="0.01" placeholder="Taux perso % (vide = défaut)" value="${a.loan_rate ?? ''}"><input id="am" type="number" placeholder="Crédit max (vide = défaut)" value="${a.loan_max ?? ''}">
-    <select id="ap">${plans.map(p => `<option value="${p.plan}" ${p.plan === a.plan ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}</select><button onclick="saveAcc('${id}')">${ic('save')}Enregistrer</button></div>
+    <button onclick="saveAcc('${id}')">${ic('save')}Enregistrer</button></div>
     <div class="row"><input id="cr" type="number" step="0.01" placeholder="Ajouter (+) ou retirer (−)"><input id="cn" placeholder="Motif"><button onclick="credit('${id}')">Ajuster le solde</button></div>
+    <div class="mut" style="margin-top:12px">Carte actuelle : <b>${esc(a.plan)}</b>${a.plan_free_until ? (isFinite(new Date(a.plan_free_until)) ? ' (offerte jusqu\'au ' + new Date(a.plan_free_until).toLocaleDateString('fr-FR') + ')' : ' (offerte à vie)') : ''}</div>
+    <div class="row"><select id="gp">${plans.map(p => `<option value="${p.plan}" ${p.plan === a.plan ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}</select><input id="gm" type="number" min="1" placeholder="Durée offerte en mois (vide = à vie)"><button onclick="gift('${id}')">${ic('upgrade')}Offrir cette carte</button></div>
+    ${a.kind === 'business' ? `<div class="row"><input id="cb" type="number" step="0.1" min="0" max="50" placeholder="Cashback % (0 = aucun)" value="${a.cashback_rate || ''}"><button onclick="setCb('${id}')">${ic('save')}Définir le cashback</button></div>` : ''}
     <h2 style="margin-top:14px">Transactions</h2>${txList(tx || []) || '<span class="mut">Aucune.</span>'}</div>`;
   $('#det').scrollIntoView({behavior: 'smooth'});
 }
@@ -316,8 +365,17 @@ async function saveSettings() {
   toast('Réglages enregistrés.'); load();
 }
 const nz = id => val(id) === '' ? null : num(id);
-async function saveAcc(id) { if (await rpc('site_admin_account', {p_account: id, p_rate: nz('ar'), p_max: nz('am'), p_plan: val('ap')})) { toast('Compte mis à jour.'); load(); } }
+async function saveAcc(id) { if (await rpc('site_admin_account', {p_account: id, p_rate: nz('ar'), p_max: nz('am'), p_plan: null})) { toast('Compte mis à jour.'); load(); } }
 async function credit(id) { if (num('cr') && await rpc('site_admin_credit', {p_account: id, p_amount: num('cr'), p_note: val('cn') || 'Ajustement Goldman Bank'})) { toast('Solde ajusté.'); load(); } }
+async function toggleCards() { if (await rpc('site_admin_set', {p_key: 'cards_enabled', p_val: cardsOpen() ? 0 : 1})) { toast(cardsOpen() ? 'Vente fermée.' : 'Vente ouverte.'); load(); } }
+async function gift(id) { if (await rpc('site_admin_gift_plan', {p_account: id, p_plan: val('gp'), p_months: val('gm') ? parseInt(val('gm')) : null})) { toast('Carte offerte.'); load(); } }
+async function setCb(id) { if (await rpc('site_admin_cashback', {p_account: id, p_rate: num('cb') || 0})) { toast('Cashback défini.'); load(); } }
+async function setWatch(id, on) { if (await rpc('site_admin_watch', {p_account: id, p_on: on, p_note: val('wn') || null})) { toast(on ? 'Compte sous surveillance.' : 'Surveillance retirée.'); load(); } }
+async function fraud() {
+  const r = await rpc('site_admin_transactions', {p_min: nz('fm') ?? 0, p_limit: 100}) || [];
+  $('#fr').innerHTML = r.map(t => `<div class="tx"><div>${esc(t.from_name || 'Banque')} → ${esc(t.to_name || 'Banque')}<span class="tag">${SRC[t.source] || t.source}</span><span class="tag">${esc(t.kind)}</span>
+    <div class="mut">${esc(t.from_iban || '')} → ${esc(t.to_iban || '')} · ${new Date(t.created_at).toLocaleString('fr-FR')}${t.note ? ' · ' + esc(t.note) : ''}</div></div><b>${fmt(t.amount)}</b></div>`).join('') || '<span class="mut">Aucune transaction.</span>';
+}
 async function mkBiz() { if (await rpc('site_admin_business', {p_name: val('bn'), p_owner_iban: val('bo'), p_rate: nz('br')})) { toast('Entreprise créée.'); load(); } }
 
 sb && sb.auth.onAuthStateChange((e) => { if (e === 'SIGNED_OUT') homeView(); });
