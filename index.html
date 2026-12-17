@@ -78,6 +78,7 @@ main.home{max-width:none;padding:0}.full{width:100vw;margin-left:calc(50% - 50vw
 .bb{display:flex;justify-content:space-between;align-items:center;font:700 24px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:2px;text-transform:uppercase}.bb .ic{margin:0;width:26px;height:26px}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;cursor:pointer}.chk input{width:auto;margin-top:3px;flex:none}
 .off{opacity:.55;cursor:not-allowed}
+td input{width:92px;padding:6px 8px}
 </style>
 
 </head>
@@ -108,6 +109,8 @@ function setTheme(t) { root.dataset.theme = t; try { localStorage.setItem('gb-th
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => Number(n).toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' ' + CUR;
+const KL = {savings_in: 'Livret · versement', savings_out: 'Livret · retrait', interest: 'Intérêts du livret', cashback: 'Cashback', plan: 'Abonnement'};
+const ALK = {limit_near: 'Proche du plafond', limit_blocked: 'Virement bloqué (plafond)', waiver_used: 'Dérogation utilisée'};
 const SRC = {game: 'Jeu', site: 'Site', system: 'Système'};
 const KIND = {personal: 'Personnel', joint: 'Joint', business: 'Entreprise'};
 const SET = {loan_rate_personal: 'Taux crédit perso (%)', loan_rate_joint: 'Taux crédit joint (%)', loan_rate_business: 'Taux crédit entreprise (%)',
@@ -165,9 +168,9 @@ async function logout() { await sb.auth.signOut(); homeView(); }
 
 // ---------- Chargement ----------
 const DEFAULT_PLANS = [
-  {plan: 'basic', label: 'Normale', price: 0, monthly_price: 0, perks: 'Aucun avantage'},
-  {plan: 'premium', label: 'Premium', price: 500, monthly_price: 500, perks: 'Accès prioritaire aux fonds de la banque|Plafond de débit de carte relevé|Taxes sur les achats réduites : 20 % → 12,5 %'},
-  {plan: 'golden', label: 'Golden', price: 1000, monthly_price: 1000, perks: "Crédit jusqu'à 1 000 000 €, remboursable sous 40 jours|Accès prioritaire aux fonds de la banque|Taxes sur les achats réduites : 20 % → 5 %|Aucun plafond de retrait ni de dépenses"}];
+  {plan: 'basic', label: 'Normale', price: 0, monthly_price: 0, perks: 'Plafond de virement : 7 500 € par jour'},
+  {plan: 'premium', label: 'Premium', price: 500, monthly_price: 500, perks: 'Accès prioritaire aux fonds de la banque|Plafond de virement relevé : 30 000 € par jour|+1 % de cashback chez les partenaires|Taxes sur les achats réduites : 20 % → 12,5 %'},
+  {plan: 'golden', label: 'Golden', price: 1000, monthly_price: 1000, perks: "Crédit jusqu'à 1 000 000 €, remboursable sous 40 jours|Accès prioritaire aux fonds de la banque|Aucun plafond de virement, de retrait ni de dépenses|+3 % de cashback chez les partenaires|Taxes sur les achats réduites : 20 % → 5 %"}];
 const cardsOpen = () => Number(settings.cards_enabled ?? 0) === 1;
 const soonTag = p => p.price > 0 && !cardsOpen() ? '<span class="tag">Bientôt disponible</span>' : '';
 const perksHtml = p => `<ul class="perks">${String(p.perks).split('|').map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -280,16 +283,25 @@ async function bankView(el, a) {
   const {data: pt} = await sb.rpc('public_partners');
   el.innerHTML = `<div class="card hero"><div class="mut">${ic(a.kind === 'business' ? 'stadium' : 'gold-bar')}${esc(a.name)} · ${KIND[a.kind]}</div>
     <div class="bal">${fmt(a.balance)}</div><div class="chips"><span class="chip">${a.kind === 'business' ? 'ID' : 'IBAN'} ${esc(a.iban)}</span><span class="chip gold">${esc(a.plan)}</span></div></div>
+    ${a.frozen ? '<div class="card" style="border-color:var(--red)"><b class="out">Compte gelé par la banque.</b> <span class="mut">Virements, crédits et achats de cartes sont bloqués. Contacte un conseiller.</span></div>' : ''}${a.daily_limit && a.daily_limit < 1e12 ? limitCard(a) : ''}${savingsCard(a)}
     <div class="card"><h2>${ic('people-right')}Envoyer de l'argent</h2><div class="row">
     <input id="ti" placeholder="IBAN ou ID (ENT-xxxxxx)"><input id="ta" type="number" min="0" step="0.01" placeholder="Montant"><input id="tn" placeholder="Note (facultatif)">
     <button onclick="send()">${ic('people-right')}Envoyer</button></div></div>
     ${pt && pt.length ? `<div class="card"><h2>${ic('stadium')}Partenaires cashback</h2>${pt.map(x => `<div class="tx"><div>${esc(x.name)}<div class="mut">ID : ${esc(x.id)}</div></div><b class="in">${pc(x.rate)}</b></div>`).join('')}</div>` : ''}
     <div class="card"><h2>${ic('stats')}Transactions</h2>${txList(tx) || '<span class="mut">Aucune transaction.</span>'}</div>`;
 }
-const txList = tx => tx.map(t => `<div class="tx"><div>${esc(t.other_name || (t.kind === 'plan' ? 'Abonnement' : t.kind))}
+const txList = tx => tx.map(t => `<div class="tx"><div>${esc(t.other_name || KL[t.kind] || t.kind)}
   <span class="tag">${SRC[t.source] || t.source}</span><span class="tag">${esc(t.kind)}</span>
   <div class="mut">${t.other_iban ? esc(t.other_iban) + ' · ' : ''}${new Date(t.created_at).toLocaleString('fr-FR')}${t.note ? ' · ' + esc(t.note) : ''}</div></div>
   <b class="${t.dir}">${t.dir === 'out' ? '−' : '+'}${fmt(t.amount)}</b></div>`).join('');
+const limitCard = a => { const pc2 = Math.min(100, Math.round(a.sent_today * 100 / a.daily_limit)); return `<div class="card"><div class="mut">Plafond de virement du jour</div>
+  <div class="tx" style="border:0;padding:6px 0"><b>${fmt(a.sent_today)} / ${fmt(a.daily_limit)}</b><span class="mut">${pc2} %</span></div>
+  <div style="height:8px;border-radius:9px;background:var(--inp);overflow:hidden"><div style="height:100%;width:${pc2}%;background:${pc2 >= 80 ? 'var(--red)' : 'var(--gold)'}"></div></div>
+  <p class="mut" style="margin:8px 0 0">Gros achat (maison, voiture…) ? Demande une dérogation à la banque.</p></div>`; };
+const savingsCard = a => `<div class="card"><h2>${ic('save')}Livret d'épargne</h2><div class="bal" style="font-size:40px;margin:2px 0 4px">${fmt(a.savings || 0)}</div>
+  <div class="mut">Intérêt : ${pc(a.savings_rate ?? 0)} par mois, versé tous les 30 jours sur le livret.</div>
+  <div class="row"><input id="sv" type="number" min="0" step="0.01" placeholder="Montant"><button onclick="saving('in')">Verser</button><button class="g" onclick="saving('out')">Retirer</button></div></div>`;
+async function saving(d) { if (!(num('sv') > 0)) return toast('Montant invalide.'); if (await rpc('site_savings', {p_account: cur, p_amount: num('sv'), p_dir: d})) { toast(d === 'in' ? 'Versement effectué.' : 'Retrait effectué.'); load(); } }
 async function send() {
   if (!(num('ta') > 0)) return toast('Montant invalide.');
   const r = await rpc('site_transfer', {p_from: cur, p_to_iban: val('ti'), p_amount: num('ta'), p_note: val('tn') || null});
@@ -325,11 +337,17 @@ async function rmMember(s) { if (confirm('Retirer ce membre ?') && await rpc('si
 
 // ---------- Admin ----------
 async function adminView(el) {
-  const [{data: accs}, {data: wr}, {data: prof}] = await Promise.all([sb.from('accounts').select('*').order('kind').order('name'), sb.from('account_watch').select('*'), sb.from('profiles').select('steam_id,accepted_terms_at')]);
+  const [{data: accs}, {data: wr}, {data: prof}, {data: fz}, alerts] = await Promise.all([sb.from('accounts').select('*').order('kind').order('name'), sb.from('account_watch').select('*'), sb.from('profiles').select('steam_id,accepted_terms_at'), sb.from('account_freeze').select('*'), rpc('site_admin_alerts')]);
+  window.frz = Object.fromEntries((fz || []).map(x => [x.account_id, x.reason])); const al = alerts || [];
   adm = accs || []; window.wmap = Object.fromEntries((wr || []).map(w => [w.account_id, w])); window.consent = Object.fromEntries((prof || []).map(x => [x.steam_id, x.accepted_terms_at]));
   const d = adm.find(x => x.id === window.admId);
   el.innerHTML = `<div class="card"><h2>${ic('admin-tools')}Taux et limites</h2><div class="grid">${Object.entries(SET).map(([k, l]) => `<label class="mut">${l}<input data-k="${k}" type="number" step="0.01" value="${settings[k] ?? ''}" style="width:100%"></label>`).join('')}</div>
     <div class="row"><button onclick="saveSettings()">${ic('save')}Enregistrer</button></div></div>
+    <div class="card"><h2>${ic('warn-triangle-filled')}Alertes anti-fraude (${al.filter(x => !x.seen).length} nouvelles)</h2>${al.length ? al.map(x => `<div class="tx"><div>${x.seen ? '' : '<span class="tag">Nouveau</span>'}<b>${ALK[x.kind] || esc(x.kind)}</b> · ${esc(x.name)} <span class="mut">${esc(x.iban)}</span>
+      <div class="mut">${esc(x.detail || '')} · ${new Date(x.created_at).toLocaleString('fr-FR')}</div></div>${x.seen ? '' : `<button class="g" onclick="markSeen(${x.id})">Vu</button>`}</div>`).join('') + '<div class="row"><button class="g" onclick="markSeen()">Tout marquer comme vu</button></div>' : '<span class="mut">Aucune alerte pour le moment.</span>'}</div>
+    <div class="card"><h2>${ic('upgrade')}Cartes : prix, plafonds, épargne et cashback</h2><p class="mut">Plafond/jour vide = aucun plafond. Épargne : % par mois. Cashback : points ajoutés chez les partenaires.</p>
+    <div style="overflow-x:auto"><table><tr><th>Carte</th><th>Ouverture</th><th>Mensuel</th><th>Plafond/jour</th><th>Épargne %</th><th>Cashback +%</th></tr>${plans.map(p => `<tr data-pl="${p.plan}"><td><b>${esc(p.label)}</b></td><td><input data-f="price" type="number" value="${p.price}"></td><td><input data-f="monthly" type="number" value="${p.monthly_price}"></td><td><input data-f="daily" type="number" placeholder="aucun" value="${p.daily_limit ?? ''}"></td><td><input data-f="sav" type="number" step="0.01" value="${p.savings_rate ?? 0}"></td><td><input data-f="cb" type="number" step="0.1" value="${p.cashback_bonus ?? 0}"></td></tr>`).join('')}</table></div>
+    <div class="row"><button onclick="savePlans()">${ic('save')}Enregistrer les cartes</button><button class="g" onclick="cycles()">Lancer prélèvements et intérêts</button></div></div>
     <div class="card"><h2>${ic('upgrade')}Vente des cartes payantes</h2><p class="mut">Vente actuellement <b class="${cardsOpen() ? 'in' : 'out'}">${cardsOpen() ? 'OUVERTE' : 'FERMÉE'}</b>. Fermée : personne ne peut acheter Premium ou Golden (les prélèvements mensuels sont aussi en pause). Les cartes offertes par un admin restent possibles.</p>
     <div class="row"><button class="${cardsOpen() ? 'g' : ''}" onclick="toggleCards()">${cardsOpen() ? 'Fermer la vente' : 'Ouvrir la vente'}</button></div></div>
     <div class="card"><h2>${ic('stadium')}Créer un compte entreprise</h2><div class="row"><input id="bn" placeholder="Nom"><input id="bo" placeholder="IBAN du propriétaire"><input id="br" type="number" step="0.01" placeholder="Taux % (facultatif)"><button onclick="mkBiz()">Créer</button></div></div>
@@ -342,7 +360,7 @@ async function adminView(el) {
 function filt() {
   const q = val('q').toLowerCase();
   $('#al').innerHTML = adm.filter(a => (a.name + a.iban).toLowerCase().includes(q) && (!$('#wf').checked || wmap[a.id])).map(a =>
-    `<tr class="cl" onclick="detail('${a.id}')"><td>${wmap[a.id] ? ic('people-magnify') : ''}${esc(a.name)}${a.cashback_rate > 0 ? `<span class="tag">cashback ${pc(a.cashback_rate)}</span>` : ''}</td><td>${KIND[a.kind]}</td><td>${esc(a.iban)}</td><td>${fmt(a.balance)}</td></tr>`).join('');
+    `<tr class="cl" onclick="detail('${a.id}')"><td>${wmap[a.id] ? ic('people-magnify') : ''}${esc(a.name)}${a.frozen ? '<span class="tag out">gelé</span>' : ''}${a.cashback_rate > 0 ? `<span class="tag">cashback ${pc(a.cashback_rate)}</span>` : ''}</td><td>${KIND[a.kind]}</td><td>${esc(a.iban)}</td><td>${fmt(a.balance)}</td></tr>`).join('');
 }
 async function detail(id) {
   window.admId = id; const a = adm.find(x => x.id === id);
@@ -354,7 +372,10 @@ async function detail(id) {
     <div class="row"><input id="ar" type="number" step="0.01" placeholder="Taux perso % (vide = défaut)" value="${a.loan_rate ?? ''}"><input id="am" type="number" placeholder="Crédit max (vide = défaut)" value="${a.loan_max ?? ''}">
     <button onclick="saveAcc('${id}')">${ic('save')}Enregistrer</button></div>
     <div class="row"><input id="cr" type="number" step="0.01" placeholder="Ajouter (+) ou retirer (−)"><input id="cn" placeholder="Motif"><button onclick="credit('${id}')">Ajuster le solde</button></div>
-    <div class="mut" style="margin-top:12px">Carte actuelle : <b>${esc(a.plan)}</b>${a.plan_free_until ? (isFinite(new Date(a.plan_free_until)) ? ' (offerte jusqu\'au ' + new Date(a.plan_free_until).toLocaleDateString('fr-FR') + ')' : ' (offerte à vie)') : ''}</div>
+    <div class="row"><input id="od" type="number" min="0" placeholder="Plafond/jour (vide = carte, 0 = illimité)" value="${a.daily_limit == null ? '' : a.daily_limit >= 1e12 ? 0 : a.daily_limit}"><input id="os" type="number" step="0.01" placeholder="Épargne %/mois (vide = carte)" value="${a.savings_rate ?? ''}"><button onclick="saveOv('${id}')">${ic('save')}Enregistrer</button></div>
+    <div class="row"><input id="wa" type="number" placeholder="Dérogation : montant max (maison, voiture…)"><input id="wh" type="number" min="1" placeholder="Valable (heures, défaut 24)"><button onclick="waiver('${id}')">Accorder la dérogation</button></div>
+    <div class="row"><input id="fr2" placeholder="Motif du gel (enquête…)" value="${esc(frz[id] ?? '')}"><button class="${a.frozen ? '' : 'g'}" onclick="setFreeze('${id}', ${!a.frozen})">${a.frozen ? 'Dégeler le compte' : 'Geler le compte'}</button></div>
+    <div class="mut" style="margin-top:12px">Livret : ${fmt(a.savings || 0)}<br>Carte actuelle : <b>${esc(a.plan)}</b>${a.plan_free_until ? (isFinite(new Date(a.plan_free_until)) ? ' (offerte jusqu\'au ' + new Date(a.plan_free_until).toLocaleDateString('fr-FR') + ')' : ' (offerte à vie)') : ''}</div>
     <div class="row"><select id="gp">${plans.map(p => `<option value="${p.plan}" ${p.plan === a.plan ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}</select><input id="gm" type="number" min="1" placeholder="Durée offerte en mois (vide = à vie)"><button onclick="gift('${id}')">${ic('upgrade')}Offrir cette carte</button></div>
     ${a.kind === 'business' ? `<div class="row"><input id="cb" type="number" step="0.1" min="0" max="50" placeholder="Cashback % (0 = aucun)" value="${a.cashback_rate || ''}"><button onclick="setCb('${id}')">${ic('save')}Définir le cashback</button></div>` : ''}
     <h2 style="margin-top:14px">Transactions</h2>${txList(tx || []) || '<span class="mut">Aucune.</span>'}</div>`;
@@ -367,6 +388,18 @@ async function saveSettings() {
 const nz = id => val(id) === '' ? null : num(id);
 async function saveAcc(id) { if (await rpc('site_admin_account', {p_account: id, p_rate: nz('ar'), p_max: nz('am'), p_plan: null})) { toast('Compte mis à jour.'); load(); } }
 async function credit(id) { if (num('cr') && await rpc('site_admin_credit', {p_account: id, p_amount: num('cr'), p_note: val('cn') || 'Ajustement Goldman Bank'})) { toast('Solde ajusté.'); load(); } }
+async function markSeen(id) { if (await rpc('site_admin_alert_seen', {p_id: id ?? null})) load(); }
+async function savePlans() {
+  for (const tr of document.querySelectorAll('[data-pl]')) {
+    const n = f => { const v = tr.querySelector(`[data-f=${f}]`).value; return v === '' ? null : parseFloat(v); };
+    if (!(await rpc('site_admin_plan', {p_plan: tr.dataset.pl, p_price: n('price'), p_monthly: n('monthly'), p_daily: n('daily'), p_savings: n('sav'), p_bonus: n('cb')}))) return;
+  }
+  toast('Cartes enregistrées.'); load();
+}
+async function cycles() { const r = await rpc('site_admin_run_cycles'); if (r) { toast(r.billing + ' prélèvement(s) de carte, ' + r.interest + ' intérêt(s) versé(s).'); load(); } }
+async function saveOv(id) { if (await rpc('site_admin_overrides', {p_account: id, p_daily: nz('od'), p_savings: nz('os')})) { toast('Réglages du compte enregistrés.'); load(); } }
+async function waiver(id) { if (await rpc('site_admin_waiver', {p_account: id, p_max: num('wa'), p_hours: val('wh') ? parseInt(val('wh')) : 24, p_note: null})) { toast('Dérogation accordée (usage unique).'); load(); } }
+async function setFreeze(id, on) { if (await rpc('site_admin_freeze', {p_account: id, p_on: on, p_reason: val('fr2') || null})) { toast(on ? 'Compte gelé.' : 'Compte dégelé.'); load(); } }
 async function toggleCards() { if (await rpc('site_admin_set', {p_key: 'cards_enabled', p_val: cardsOpen() ? 0 : 1})) { toast(cardsOpen() ? 'Vente fermée.' : 'Vente ouverte.'); load(); } }
 async function gift(id) { if (await rpc('site_admin_gift_plan', {p_account: id, p_plan: val('gp'), p_months: val('gm') ? parseInt(val('gm')) : null})) { toast('Carte offerte.'); load(); } }
 async function setCb(id) { if (await rpc('site_admin_cashback', {p_account: id, p_rate: num('cb') || 0})) { toast('Cashback défini.'); load(); } }
